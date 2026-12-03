@@ -14,7 +14,7 @@ Vozduhan shows air quality on a small desk display and sends readings to Home As
 
 ### What to print
 
-For one monitor, print the base, middle section, one lid and the slide-in front panel (`Deckel`). Choose `Main_body_(Top)_096oled_sk9822` for the pictured build and the supplied firmware. Choose `Main_body_(Top)` for a 0.91-inch OLED if you plan to adapt the firmware for its smaller screen.
+For one monitor, print the base, middle section, one lid and the slide-in front panel (`Deckel`). Choose `vozduhan_(Top)_096oled_sk9822` for the pictured build and the supplied firmware. Choose `vozduhan_(Top)` for a 0.91-inch OLED if you plan to adapt the firmware for its smaller screen.
 
 Use PLA or PETG, 0.2 mm layers, 2–3 walls and 15–20% infill. Place the base and middle section upright, the lid display-face down and the front panel flat on its perforated face. The parts are designed for support-free printing in these orientations.
 

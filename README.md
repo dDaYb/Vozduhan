@@ -10,9 +10,9 @@ Print four pieces: the base, the middle section, **one** display lid and the rem
 
 | Piece | Print orientation | What goes there |
 | --- | --- | --- |
-| `Main_Body_(Bottom)` | Base down | NodeMCU board and BME280 |
-| `Main_body_(Middle)` | Lower rim down | SPS30 and Senseair S8 |
-| `Main_body_(Top)_096oled_sk9822` or `Main_body_(Top)` | Sloping display face down | Matching OLED and, on the 0.96-inch lid, the optional LED strip |
+| `vozduhan_(Bottom)` | Base down | NodeMCU board and BME280 |
+| `vozduhan_(Middle)` | Lower rim down | SPS30 and Senseair S8 |
+| `vozduhan_(Top)_096oled_sk9822` or `vozduhan_(Top)` | Sloping display face down | Matching OLED and, on the 0.96-inch lid, the optional LED strip |
 | `Deckel` | Flat perforated face down | Slides in over the wiring |
 
 Use PLA or PETG, 0.2 mm layers, 2–3 walls and 15–20% infill. The parts are designed to print without supports in the orientations above. [3MF files](export/) · [STL files](export/stl/) · [Fusion and STEP files](cad/)
