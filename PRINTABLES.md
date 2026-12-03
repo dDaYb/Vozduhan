@@ -26,7 +26,7 @@ Fit the NodeMCU v3 and BME280 in the base. Place the Sensirion SPS30 and Senseai
 
 ### First-time firmware setup
 
-ESPHome builds the program for the NodeMCU from the included configuration. The project guide walks through installing ESPHome Device Builder, copying the configuration and font, entering Wi-Fi details, flashing over USB and adding the monitor to Home Assistant. Set `led_count` to match your strip (1–3 LEDs). [Wiring and first-time flashing guide](https://github.com/dDaYb/Vozduhan#flash-the-firmware-for-the-first-time)
+ESPHome builds the program for the NodeMCU from the included configuration. The project guide walks through installing ESPHome Device Builder, copying the configuration and font, entering Wi-Fi details, flashing over USB and adding the monitor to Home Assistant. Set `led_count` to match your strip (1–3 LEDs). [Wiring and first-time flashing guide](https://github.com/dDaYb/Vozduhan#flash-the-firmware-for-the-first-time) · [Windows PowerShell flashing guide](https://github.com/dDaYb/Vozduhan#flash-from-windows-powershell)
 
 ### Remix credits
 

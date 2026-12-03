@@ -54,7 +54,54 @@ ESPHome turns a configuration file into the program that runs on the NodeMCU. Th
 5. Plug the NodeMCU into the **computer running Home Assistant OS** using the USB data cable. On the Vozduhan card choose **Install**, select the USB option for the computer running Device Builder, and choose the board’s serial port. Wait for the upload to finish. If you cannot identify the port, unplug the board, check which entry disappears, then reconnect it.
 6. After the board restarts, look for readings on the OLED. In Home Assistant, open **Settings → Devices & services** and configure the discovered ESPHome device. If discovery misses it, choose **Add integration → ESPHome** and enter `vozduhan.local` or the station’s IP address. For later updates, choose **Install → Wirelessly** while the station is online.
 
-If you already use ESPHome on your computer, open a terminal in the folder containing `vozduhan.yaml`, `secrets.yaml` and `fonts/`. Connect the board to that computer and run `esphome run vozduhan.yaml`. Choose its USB port when prompted. This configuration was built and installed with ESPHome 2026.6.5. [Official ESPHome setup guide](https://esphome.io/install/getting-started/)
+### Flash from Windows PowerShell
+
+You can flash Vozduhan directly from a Windows PC. You need internet access for the first build, a NodeMCU v3 (ESP8266), a USB **data** cable and the password for your 2.4 GHz Wi-Fi network.
+
+1. On the repository page, choose **Code → Download ZIP** and extract it. Open the extracted folder containing `vozduhan.yaml` and `fonts` in File Explorer. Type `powershell` in the address bar and press Enter. Run all the commands below in that window.
+
+2. Install Python 3.11 for Windows if needed. You can run `winget install -e --id Python.Python.3.11` or use the [Python installer](https://www.python.org/downloads/windows/). After installation, reopen PowerShell in the project folder. Create a local environment and install the ESPHome version tested with this station:
+
+   ```powershell
+   py -3.11 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install "esphome==2026.6.5"
+   .\.venv\Scripts\esphome.exe version
+   ```
+
+3. In the same folder, create `secrets.yaml` with these three entries. Replace all example values with your own. If using Notepad, choose **Save as type → All files** so the filename ends in `.yaml`. Keep this file private and retain the OTA password for wireless updates.
+
+   ```yaml
+   wifi_ssid: "Your 2.4 GHz network name"
+   wifi_password: "Your Wi-Fi password"
+   ota_password: "Choose a firmware update password"
+   ```
+
+4. Connect the NodeMCU to your PC. Validate the configuration and list the available serial ports:
+
+   ```powershell
+   .\.venv\Scripts\esphome.exe config .\vozduhan.yaml
+   .\.venv\Scripts\python.exe -m serial.tools.list_ports -v
+   ```
+
+   Look for the USB serial adapter and note its port, for example `COM5`. If several ports appear, compare the list with the board unplugged and plugged in. If no port appears, try another data cable and check **Device Manager → Ports (COM & LPT)**.
+
+5. Replace `COM5` below with your board’s port. This command builds the firmware, writes it over USB and starts the log viewer. The first build also downloads the compiler.
+
+   ```powershell
+   .\.venv\Scripts\esphome.exe run .\vozduhan.yaml --device COM5
+   ```
+
+   Wait for the upload to finish and the board to restart. The OLED should begin showing readings. Press **Ctrl+C** to exit the log viewer. To view logs over Wi-Fi, use `.\.venv\Scripts\esphome.exe logs .\vozduhan.yaml --device vozduhan.local`.
+
+6. For later updates, power the station and connect the PC to the same network. From the same folder, run:
+
+   ```powershell
+   .\.venv\Scripts\esphome.exe run .\vozduhan.yaml --device vozduhan.local
+   ```
+
+   If Windows cannot resolve `vozduhan.local`, substitute the station’s IP address from your router’s connected-device list.
+
+[Official ESPHome installation guide](https://esphome.io/install/) · [Official command-line reference](https://esphome.io/guides/cli/)
 
 ## Reading the monitor
 
