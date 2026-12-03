@@ -107,6 +107,50 @@ You can flash Vozduhan directly from a Windows PC. You need internet access for 
 
 The screen shows CO₂ in ppm, PM2.5 in µg/m³, temperature, relative humidity and pressure in mmHg. A missing reading appears as `--` at startup or after 60 seconds without an update. The particle index in Home Assistant is an estimate based on the latest PM2.5 sample. In automatic mode the LED follows the worse of the CO₂ and particle levels. Blue means the station is waiting for data, unless an available sensor already calls for a warning.
 
+## Home Assistant dashboard card
+
+![Vozduhan card in Home Assistant showing CO₂, particles, room conditions and LED controls](images/home-assistant-card.png)
+
+This preview shows the full card with example readings and simulated history. The large dial combines several readings into a comfort score. The PM2.5 tile shows the particle AQI separately. The card includes 24-hour trends, room conditions, LED controls and an SPS30 fan-cleaning button. Its built-in labels are in Russian, as pictured.
+
+### Install the card
+
+1. Add the station to Home Assistant using the ESPHome integration. Open **Settings → Devices & services → ESPHome**, select your Vozduhan device and check that its CO₂ and PM2.5 readings are updating.
+2. Download [vozduhan-air-card.js](lovelace/vozduhan-air-card.js) using GitHub’s **Download raw file** button. Copy it to `/config/www/vozduhan-air-card/vozduhan-air-card.js` on your Home Assistant server. Create the folders if needed. If you have just created `www` for the first time, restart Home Assistant.
+3. In your Home Assistant user profile, enable **Advanced mode**. As an administrator, open **Settings → Dashboards → ⋮ → Resources → Add resource**. Enter `/local/vozduhan-air-card/vozduhan-air-card.js?v=1.0.0`, select **JavaScript module**, save and refresh the browser. [Official resource setup guide](https://contributors.home-assistant.io/frontend/custom-ui/resources/)
+4. Open an editable dashboard, choose **Edit dashboard → Add card → Manual**, and paste the YAML below. Replace each example entity ID on the right with the ID from your station. Find it by opening the entity on the device page and selecting its settings. Keep the keys on the left as shown.
+
+```yaml
+type: custom:vozduhan-air-card
+title: Качество воздуха
+subtitle: Demo · Vozduhan
+layout: full
+show_controls: true
+show_sparklines: true
+show_advice: true
+hours_to_show: 24
+pressure_unit: mmHg
+entities:
+  co2: sensor.vozduhan_co2
+  pm1: sensor.vozduhan_pm1_0
+  pm25: sensor.vozduhan_pm2_5
+  pm4: sensor.vozduhan_pm4_0
+  pm10: sensor.vozduhan_pm10_0
+  aqi: sensor.vozduhan_air_quality_index_aqi
+  aqi_status: sensor.vozduhan_air_quality_status
+  temperature: sensor.vozduhan_temperature
+  humidity: sensor.vozduhan_humidity
+  pressure: sensor.vozduhan_pressure
+  status: binary_sensor.vozduhan_status
+  led: light.vozduhan_aqi_led
+  led_auto: switch.vozduhan_aqi_led_auto_color
+  clean_fan: button.vozduhan_sps30_clean_fan
+```
+
+5. Save the card. Compare its CO₂ reading with the station’s entity in Home Assistant. If a tile is blank, check that entity ID and its current state. The trend lines fill as Home Assistant records history. If the editor reports “Custom element doesn't exist”, open the resource URL on your Home Assistant server to check that it serves the JavaScript file, then reload the dashboard.
+
+The standalone card works with the default dashboard theme. For a full page with extra history graphs, diagnostics and calibration controls, see the [example dashboard view](lovelace/air-quality-view.yaml). That view also uses Bubble Card and references the Pi5 Bubble theme. Adapt its entity IDs and select a theme installed on your system.
+
 ## Model credits
 
 The enclosure is a remix of Al-Hala’s Environment Monitor Housing, which credits earlier designs by and7ey and localhorst. Vozduhan changes the internal layout, board mounts and display lids to fit this sensor set. The enclosure is shared under CC BY-SA 4.0. [Original model](https://www.printables.com/model/1191088) · [Enclosure licence](https://creativecommons.org/licenses/by-sa/4.0/) · [Optional front-panel 5 mm LED holder](https://www.printables.com/model/625992-5mm-led-holder/files)

@@ -28,6 +28,12 @@ Fit the NodeMCU v3 and BME280 in the base. Place the Sensirion SPS30 and Senseai
 
 ESPHome builds the program for the NodeMCU from the included configuration. The project guide walks through installing ESPHome Device Builder, copying the configuration and font, entering Wi-Fi details, flashing over USB and adding the monitor to Home Assistant. Set `led_count` to match your strip (1–3 LEDs). [Wiring and first-time flashing guide](https://github.com/dDaYb/Vozduhan#flash-the-firmware-for-the-first-time) · [Windows PowerShell flashing guide](https://github.com/dDaYb/Vozduhan#flash-from-windows-powershell)
 
+### Home Assistant card
+
+![Vozduhan Home Assistant card with example readings](images/home-assistant-card.png)
+
+[Install the dashboard card and connect your sensors](https://github.com/dDaYb/Vozduhan#home-assistant-dashboard-card)
+
 ### Remix credits
 
 Based on Al-Hala’s Environment Monitor Housing, itself a remix of designs by and7ey and localhorst. This version changes the sensor mounts, internal layout and display lids. The enclosure is shared under CC BY-SA 4.0. [Original model](https://www.printables.com/model/1191088) · [Licence](https://creativecommons.org/licenses/by-sa/4.0/)
