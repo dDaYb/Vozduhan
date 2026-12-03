@@ -111,7 +111,9 @@ The screen shows CO₂ in ppm, PM2.5 in µg/m³, temperature, relative humidity 
 
 ![Vozduhan card in Home Assistant showing CO₂, particles, room conditions and LED controls](images/home-assistant-card.png)
 
-This preview shows the full card with example readings and simulated history. The large dial combines several readings into a comfort score. The PM2.5 tile shows the particle AQI separately. The card includes 24-hour trends, room conditions, LED controls and an SPS30 fan-cleaning button. Its built-in labels are in Russian, as pictured.
+![English translation of the same card with example readings](images/home-assistant-card-en.png)
+
+This preview shows the full card with example readings and simulated history. The large dial combines several readings into a comfort score. The PM2.5 tile shows the particle AQI separately. The card includes 24-hour trends, room conditions, LED controls and an SPS30 fan-cleaning button. The installed card uses the Russian labels in the first image. The second image translates them into English for reference.
 
 ### Install the card
 
