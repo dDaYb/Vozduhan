@@ -1,0 +1,403 @@
+substitutions:
+  device_name: "vozduhan"
+  friendly_name: "Датчик качества воздуха"
+  led_count: "1"
+  temperature_offset: "-2.0"
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+  platformio_options:
+    upload_speed: 115200
+
+
+esp8266:
+  board: nodemcuv2
+
+logger:
+  baud_rate: 0
+
+api:
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+# Компонент отладки (мониторинг свободной RAM, фрагментации и причины перезагрузки)
+debug:
+  update_interval: 30s
+
+# Шрифт из папки проекта для OLED 128x64
+font:
+  - file: "fonts/LiberationSans-Bold.ttf"
+    id: font_oled
+    size: 14
+    glyphs: '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.:/%- µ³'
+
+# Шина I2C: OLED 0.91" (0x3C), SPS30 (0x69), GY-BME280 (0x76)
+i2c:
+  sda: D2
+  scl: D1
+  scan: true
+  frequency: 100kHz
+
+# Программный UART для датчика CO2 Senseair S8
+uart:
+  id: uart_co2
+  tx_pin: D5   # К UART_RxD на Senseair S8
+  rx_pin: D6   # К UART_TxD на Senseair S8
+  baud_rate: 9600
+
+# Программный SPI для адресного светодиода (GND, CI, DI, 5V)
+spi:
+  interface: software
+  clk_pin: D8     # К контакту CI (Clock In)
+  mosi_pin: D7    # К контакту DI (Data In)
+
+# Адресный светодиод индикации качества воздуха (1 LED APA102 / SK9822)
+light:
+  - platform: spi_led_strip
+    id: aqi_led
+    name: "AQI LED"
+    icon: "mdi:led-on"
+    num_leds: ${led_count}
+    data_rate: 200kHz
+    restore_mode: RESTORE_DEFAULT_ON
+    initial_state:
+      state: true
+      brightness: 40%
+      red: 0%
+      green: 30%
+      blue: 100%
+
+# Числовые сенсоры (воздух + расчёт AQI + диагностика NodeMCU)
+sensor:
+  # 1. CO2 Senseair S8
+  - platform: senseair
+    id: senseair_sensor
+    uart_id: uart_co2
+    co2:
+      name: "CO2"
+      id: sensor_co2
+      device_class: "carbon_dioxide"
+      state_class: "measurement"
+      unit_of_measurement: "ppm"
+      filters:
+        - timeout: 60s
+    update_interval: 15s
+
+  # 2. Твёрдые частицы Sensirion SPS30
+  - platform: sps30
+    id: sps30_sensor
+    address: 0x69
+    pm_1_0:
+      name: "PM1.0"
+      id: sensor_pm1
+      device_class: "pm1"
+      state_class: "measurement"
+      unit_of_measurement: "µg/m³"
+      filters:
+        - timeout: 60s
+    pm_2_5:
+      name: "PM2.5"
+      id: sensor_pm25
+      device_class: "pm25"
+      state_class: "measurement"
+      unit_of_measurement: "µg/m³"
+      filters:
+        - timeout: 60s
+      on_value:
+        - component.update: sensor_aqi
+    pm_4_0:
+      name: "PM4.0"
+      state_class: "measurement"
+      unit_of_measurement: "µg/m³"
+      filters:
+        - timeout: 60s
+    pm_10_0:
+      name: "PM10.0"
+      device_class: "pm10"
+      state_class: "measurement"
+      unit_of_measurement: "µg/m³"
+      filters:
+        - timeout: 60s
+    auto_cleaning_interval: 168h
+    update_interval: 15s
+
+  # 3. Климат GY-BME280 (давление сразу в мм рт. ст.)
+  - platform: bme280_i2c
+    address: 0x76
+    temperature:
+      name: "Temperature"
+      id: sensor_temp
+      device_class: "temperature"
+      state_class: "measurement"
+      unit_of_measurement: "°C"
+      oversampling: 2x
+      filters:
+        - timeout: 60s
+        - offset: ${temperature_offset}  # Коррекция самонагрева корпуса
+    humidity:
+      name: "Humidity"
+      id: sensor_hum
+      device_class: "humidity"
+      state_class: "measurement"
+      unit_of_measurement: "%"
+      oversampling: 2x
+      filters:
+        - timeout: 60s
+    pressure:
+      name: "Pressure"
+      id: sensor_press
+      device_class: "atmospheric_pressure"
+      state_class: "measurement"
+      unit_of_measurement: "mmHg"
+      oversampling: 2x
+      filters:
+        - timeout: 60s
+        - multiply: 0.750062
+    update_interval: 15s
+
+  # 4. Расчётный индекс качества воздуха US EPA AQI (по PM2.5)
+  - platform: template
+    name: "Air Quality Index (AQI)"
+    id: sensor_aqi
+    device_class: "aqi"
+    state_class: "measurement"
+    icon: "mdi:air-filter"
+    accuracy_decimals: 0
+    update_interval: never
+    filters:
+      - lambda: return std::round(x);
+    on_value:
+      - component.update: sensor_aqi_text
+    lambda: |-
+      float c = id(sensor_pm25).state;
+      if (!std::isfinite(c) || c < 0.0f) {
+        return NAN;
+      }
+      c = std::floor(c * 10.0f) / 10.0f;
+      if (c <= 9.0f) {
+        return (50.0f / 9.0f) * c;
+      } else if (c <= 35.4f) {
+        return ((100.0f - 51.0f) / (35.4f - 9.1f)) * (c - 9.1f) + 51.0f;
+      } else if (c <= 55.4f) {
+        return ((150.0f - 101.0f) / (55.4f - 35.5f)) * (c - 35.5f) + 101.0f;
+      } else if (c <= 125.4f) {
+        return ((200.0f - 151.0f) / (125.4f - 55.5f)) * (c - 55.5f) + 151.0f;
+      } else if (c <= 225.4f) {
+        return ((300.0f - 201.0f) / (225.4f - 125.5f)) * (c - 125.5f) + 201.0f;
+      } else if (c <= 325.4f) {
+        return ((500.0f - 301.0f) / (325.4f - 225.5f)) * (c - 225.5f) + 301.0f;
+      } else {
+        return 500.0f;
+      }
+
+  # 5. Диагностика NodeMCU
+  - platform: wifi_signal
+    name: "Wi-Fi Signal"
+    id: wifi_signal_db
+    device_class: "signal_strength"
+    state_class: "measurement"
+    unit_of_measurement: "dBm"
+    entity_category: "diagnostic"
+    update_interval: 60s
+
+  - platform: copy
+    source_id: wifi_signal_db
+    name: "Wi-Fi Signal Percent"
+    device_class: ""
+    state_class: "measurement"
+    unit_of_measurement: "%"
+    icon: "mdi:wifi"
+    entity_category: "diagnostic"
+    filters:
+      - lambda: return min(max(2 * (x + 100.0), 0.0), 100.0);
+
+  - platform: uptime
+    name: "Uptime"
+    device_class: "duration"
+    state_class: "total_increasing"
+    unit_of_measurement: "s"
+    entity_category: "diagnostic"
+    update_interval: 60s
+
+  - platform: debug
+    free:
+      name: "Heap Free"
+      device_class: "data_size"
+      state_class: "measurement"
+      unit_of_measurement: "B"
+      entity_category: "diagnostic"
+    fragmentation:
+      name: "Heap Fragmentation"
+      state_class: "measurement"
+      unit_of_measurement: "%"
+      entity_category: "diagnostic"
+    loop_time:
+      name: "Loop Time"
+      device_class: "duration"
+      state_class: "measurement"
+      unit_of_measurement: "ms"
+      entity_category: "diagnostic"
+
+# Текстовые сенсоры (статус AQI + сетевая информация)
+text_sensor:
+  - platform: template
+    name: "Air Quality Status"
+    id: sensor_aqi_text
+    icon: "mdi:leaf"
+    update_interval: never
+    lambda: |-
+      float aqi = id(sensor_aqi).state;
+      if (std::isnan(aqi)) return {"Неизвестно"};
+      if (aqi <= 50.0f) return {"Отлично (Good)"};
+      if (aqi <= 100.0f) return {"Умеренно (Moderate)"};
+      if (aqi <= 150.0f) return {"Вредно для чувствительных"};
+      if (aqi <= 200.0f) return {"Вредно (Unhealthy)"};
+      if (aqi <= 300.0f) return {"Очень вредно"};
+      return {"Опасно (Hazardous)"};
+
+  - platform: wifi_info
+    ip_address:
+      name: "IP Address"
+    ssid:
+      name: "Connected SSID"
+    mac_address:
+      name: "MAC Address"
+
+  - platform: debug
+    reset_reason:
+      name: "Reset Reason"
+
+# Статус подключения в Home Assistant
+binary_sensor:
+  - platform: status
+    name: "Status"
+
+# Кнопки управления и калибровки в Home Assistant
+button:
+  - platform: restart
+    name: "Restart"
+
+  - platform: template
+    name: "SPS30 Clean Fan"
+    icon: "mdi:fan-auto"
+    entity_category: "config"
+    on_press:
+      - sps30.start_fan_autoclean: sps30_sensor
+
+  - platform: template
+    name: "Senseair S8 Calibrate 400ppm"
+    icon: "mdi:molecule-co2"
+    entity_category: "config"
+    on_press:
+      - senseair.background_calibration: senseair_sensor
+
+# Переключатель автокалибровки ABC для Senseair S8
+switch:
+  - platform: template
+    name: "Senseair S8 Auto Calibration (ABC)"
+    id: senseair_abc_switch
+    icon: "mdi:autorenew"
+    entity_category: "config"
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+    turn_on_action:
+      - senseair.abc_enable: senseair_sensor
+    turn_off_action:
+      - senseair.abc_disable: senseair_sensor
+
+  - platform: template
+    name: "AQI LED Auto Color"
+    id: led_auto_mode
+    icon: "mdi:palette"
+    entity_category: "config"
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+    turn_on_action:
+      - script.execute: update_aqi_led
+
+# Скрипт автоматического цвета светодиода по худшему из показателей (CO2 / AQI)
+script:
+  - id: update_aqi_led
+    mode: single
+    then:
+      - lambda: |-
+          if (!id(led_auto_mode).state || !id(aqi_led).remote_values.is_on()) {
+            return;
+          }
+
+          float co2 = id(sensor_co2).state;
+          float aqi = id(sensor_aqi).state;
+
+          int level = -1;
+          if (!std::isnan(co2)) {
+            if (co2 < 800.0f) level = std::max(level, 0);
+            else if (co2 < 1200.0f) level = std::max(level, 1);
+            else if (co2 < 1600.0f) level = std::max(level, 2);
+            else if (co2 < 2000.0f) level = std::max(level, 3);
+            else level = std::max(level, 4);
+          }
+          if (!std::isnan(aqi) && aqi >= 0.0f) {
+            if (aqi <= 50.0f) level = std::max(level, 0);
+            else if (aqi <= 100.0f) level = std::max(level, 1);
+            else if (aqi <= 150.0f) level = std::max(level, 2);
+            else if (aqi <= 200.0f) level = std::max(level, 3);
+            else level = std::max(level, 4);
+          }
+
+          // При неполных данных сохраняем предупреждение по доступному датчику.
+          if (level == 0 && (!std::isfinite(co2) || !std::isfinite(aqi))) {
+            level = -1;
+          }
+
+          float r = 0.0f, g = 0.4f, b = 1.0f;  // Ожидание данных: холодный синий
+          switch (level) {
+            case 0: r = 0.0f; g = 1.0f;  b = 0.35f; break; // Отлично: бирюзовый -> через розовый пластик выглядит как зелёный
+            case 1: r = 0.4f; g = 1.0f;  b = 0.0f;  break; // Умеренно: салатовый -> через пластик выглядит как жёлтый
+            case 2: r = 1.0f; g = 0.45f; b = 0.0f;  break; // Душно: тёплый жёлтый -> через пластик выглядит как оранжевый
+            case 3: r = 1.0f; g = 0.0f;  b = 0.0f;  break; // Плохо: чистый красный
+            case 4: r = 0.3f; g = 0.0f;  b = 1.0f;  break; // Опасно: сине-фиолетовый (убавлен красный, т.к. пластик его усилит)
+            default: break;
+          }
+
+          auto rv = id(aqi_led).remote_values;
+          if (std::fabs(rv.get_red() - r) > 0.02f ||
+              std::fabs(rv.get_green() - g) > 0.02f ||
+              std::fabs(rv.get_blue() - b) > 0.02f) {
+            auto call = id(aqi_led).turn_on();
+            call.set_rgb(r, g, b);
+            call.set_transition_length(800);
+            call.set_save(false);
+            call.perform();
+          }
+
+# Дисплей 0.96" OLED (128x64) — все основные параметры на одном экране
+display:
+  - platform: ssd1306_i2c
+    id: my_display
+    model: "SSD1306 128x64" # Если изображение сдвинуто или полосит, замените на "SH1106 128x64"
+    address: 0x3C
+    update_interval: 5s
+    lambda: |-
+      auto reading = [](float value, int decimals) -> std::string {
+        if (!std::isfinite(value)) return "--";
+        char buffer[16];
+        snprintf(buffer, sizeof(buffer), "%.*f", decimals, value);
+        return buffer;
+      };
+      it.printf(0, 0, id(font_oled), "CO2: %s ppm", reading(id(sensor_co2).state, 0).c_str());
+      const float pm25 = id(sensor_pm25).state;
+      it.printf(0, 16, id(font_oled), "PM2.5:%s µg/m³", reading(pm25, pm25 >= 999.95f ? 0 : 1).c_str());
+      it.printf(0, 32, id(font_oled), "T:%sC H:%s%%", reading(id(sensor_temp).state, 1).c_str(),
+                reading(id(sensor_hum).state, 0).c_str());
+      it.printf(0, 48, id(font_oled), "P: %s mmHg", reading(id(sensor_press).state, 0).c_str());
+
+interval:
+  - interval: 5s
+    then:
+      - script.execute: update_aqi_led

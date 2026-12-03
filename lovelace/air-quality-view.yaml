@@ -1,0 +1,162 @@
+# Пример вкладки Lovelace для станции Vozduhan (совместим с темой Pi5 Bubble)
+# Перед добавлением подключите ресурс:
+#   URL: /local/vozduhan-air-card/vozduhan-air-card.js?v=1.0.0
+#   Тип: JavaScript-модуль
+
+title: Качество воздуха
+path: air-quality
+icon: mdi:air-filter
+type: sections
+show_icon_and_title: true
+max_columns: 3
+theme: Pi5 Bubble
+header:
+  card:
+    type: markdown
+    content: "# Качество воздуха"
+  layout: responsive
+  badges_position: bottom
+  badges_wrap: wrap
+sections:
+  - type: grid
+    cards:
+      - type: custom:vozduhan-air-card
+        title: Качество воздуха
+        subtitle: Гостиная · Vozduhan
+        layout: full
+        show_controls: true
+        show_sparklines: true
+        show_advice: true
+        pressure_unit: mmHg
+        hours_to_show: 24
+
+  - type: grid
+    cards:
+      - type: custom:bubble-card
+        card_type: separator
+        name: Тренды за 24 часа
+        icon: mdi:chart-timeline-variant
+      - type: history-graph
+        title: CO₂ (ppm)
+        hours_to_show: 24
+        entities:
+          - entity: sensor.gostinaia_datchik_kachestva_vozdukha_co2
+            name: CO₂
+      - type: history-graph
+        title: Пыль (мкг/м³)
+        hours_to_show: 24
+        entities:
+          - entity: sensor.gostinaia_datchik_kachestva_vozdukha_pm1_0
+            name: PM1.0
+          - entity: sensor.gostinaia_datchik_kachestva_vozdukha_pm2_5
+            name: PM2.5
+          - entity: sensor.gostinaia_datchik_kachestva_vozdukha_pm10_0
+            name: PM10
+      - type: history-graph
+        title: Температура и влажность
+        hours_to_show: 24
+        entities:
+          - entity: sensor.gostinaia_datchik_kachestva_vozdukha_temperature
+            name: Температура
+          - entity: sensor.gostinaia_datchik_kachestva_vozdukha_humidity
+            name: Влажность
+      - type: history-graph
+        title: Атмосферное давление
+        hours_to_show: 24
+        entities:
+          - entity: sensor.gostinaia_datchik_kachestva_vozdukha_pressure
+            name: Давление
+
+  - type: grid
+    cards:
+      - type: custom:bubble-card
+        card_type: separator
+        name: Управление и калибровка
+        icon: mdi:tune-variant
+      - type: custom:bubble-card
+        card_type: button
+        button_type: slider
+        entity: light.gostinaia_datchik_kachestva_vozdukha_aqi_led
+        name: Индикатор AQI LED
+        icon: mdi:led-on
+        show_state: true
+      - type: custom:bubble-card
+        card_type: button
+        button_type: switch
+        entity: switch.gostinaia_datchik_kachestva_vozdukha_aqi_led_auto_color
+        name: Авто-цвет индикатора
+        icon: mdi:palette
+        show_state: true
+      - type: custom:bubble-card
+        card_type: button
+        button_type: switch
+        entity: switch.gostinaia_datchik_kachestva_vozdukha_senseair_s8_auto_calibration_abc
+        name: Автокалибровка CO₂ (ABC)
+        icon: mdi:autorenew
+        show_state: true
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        name: Продувка вентилятора SPS30
+        icon: mdi:fan-auto
+        button_action:
+          tap_action:
+            action: call-service
+            service: button.press
+            target:
+              entity_id: button.gostinaia_datchik_kachestva_vozdukha_sps30_clean_fan
+            confirmation:
+              text: Запустить цикл очистки вентилятора SPS30?
+        tap_action:
+          action: none
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        name: Калибровка CO₂ · 400 ppm
+        icon: mdi:molecule-co2
+        button_action:
+          tap_action:
+            action: call-service
+            service: button.press
+            target:
+              entity_id: button.gostinaia_datchik_kachestva_vozdukha_senseair_s8_calibrate_400ppm
+            confirmation:
+              text: "Калибровать Senseair S8 на 400 ppm? Убедитесь, что датчик не менее 20 минут на свежем воздухе!"
+        tap_action:
+          action: none
+      - type: custom:bubble-card
+        card_type: separator
+        name: Диагностика станции
+        icon: mdi:chip
+      - type: entities
+        show_header_toggle: false
+        entities:
+          - entity: binary_sensor.gostinaia_datchik_kachestva_vozdukha_status
+            name: Связь
+          - entity: sensor.gostinaia_datchik_kachestva_vozdukha_wi_fi_signal_percent
+            name: Wi-Fi качество
+          - entity: sensor.gostinaia_datchik_kachestva_vozdukha_wi_fi_signal
+            name: Wi-Fi уровень
+          - entity: sensor.gostinaia_datchik_kachestva_vozdukha_ip_address
+            name: IP-адрес
+          - entity: sensor.gostinaia_datchik_kachestva_vozdukha_uptime
+            name: Время работы
+          - entity: sensor.gostinaia_datchik_kachestva_vozdukha_heap_free
+            name: Свободная память
+          - entity: sensor.gostinaia_datchik_kachestva_vozdukha_reset_reason
+            name: Причина перезагрузки
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        name: Перезагрузить Vozduhan
+        icon: mdi:restart
+        button_action:
+          tap_action:
+            action: call-service
+            service: button.press
+            target:
+              entity_id: button.gostinaia_datchik_kachestva_vozdukha_restart
+            confirmation:
+              text: Перезагрузить датчик качества воздуха?
+        tap_action:
+          action: none

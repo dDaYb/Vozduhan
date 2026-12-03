@@ -1,0 +1,19 @@
+# Temporary & OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+
+# ESPHome local secrets & build artifacts
+secrets.yaml
+.esphome/
+
+# Original downloaded raw archives (keep CAD & ready-to-print exports tracked)
+*.zip
+environment-monitor-housing-case-for-freenove-esp32wroom-sensair-s88-adafruit-sht-31-096-oled-model_files/
+models/
+
+# Local chat attachments and upstream reference design
+.codex-attachments/
+environment-housing-s88-sht31.f3d

@@ -1,0 +1,65 @@
+# Vozduhan air quality monitor
+
+Vozduhan is a USB-powered desktop monitor for CO₂, airborne particles, temperature, humidity and pressure. The OLED shows live readings, and the light above it changes colour with the CO₂ or fine-particle level. You can also follow the readings in Home Assistant.
+
+![Assembled Vozduhan with the OLED and status light on](images/printed_assembly.jpg)
+
+## Print and assemble
+
+Print four pieces: the base, the middle section, **one** display lid and the removable front panel (`Deckel`). Choose the lid before buying the screen. The monitor in the photo uses the **0.96-inch 128×64 OLED lid** with a strip of **1–3 SK9822 LEDs** behind the printed diffuser. The other lid fits a narrow 0.91-inch 128×32 OLED and needs a different display layout in the firmware.
+
+| Piece | Print orientation | What goes there |
+| --- | --- | --- |
+| `Main_Body_(Bottom)` | Base down | NodeMCU board and BME280 |
+| `Main_body_(Middle)` | Lower rim down | SPS30 and Senseair S8 |
+| `Main_body_(Top)_096oled_sk9822` or `Main_body_(Top)` | Sloping display face down | Matching OLED and, on the 0.96-inch lid, the optional LED strip |
+| `Deckel` | Flat perforated face down | Slides in over the wiring |
+
+Use PLA or PETG, 0.2 mm layers, 2–3 walls and 15–20% infill. The parts are designed to print without supports in the orientations above. [3MF files](export/) · [STL files](export/stl/) · [Fusion and STEP files](cad/)
+
+1. Fit the NodeMCU in the base with its USB port facing the cable opening. Slide the BME280 into its side pocket.
+2. Fit the middle section onto the corner pins. Align the SPS30 air ports with the side vents and place the S8 beside the perforated wall.
+3. Wire the modules using the table below. Slide the 30 × 70 mm perfboard into the front guides.
+4. Fit the OLED in the matching lid. The 0.96-inch version uses four M2 × 3 mm screws. Place the optional strip behind the diffuser, fit the lid and slide the front panel into place.
+
+![Front panel removed to show the installed perfboard](images/printed_assembly_perfboard.jpg)
+
+## Electronics and wiring
+
+The supplied firmware is configured for a NodeMCU v3 (ESP8266), a 0.96-inch SSD1306 I²C OLED, a Sensirion SPS30, a Senseair S8 and a GY-BME280. The base can accommodate other boards, but an ESP32 needs its own board and pin configuration.
+
+| Module signal | Connect to NodeMCU |
+| --- | --- |
+| OLED, SPS30 and BME280 — SDA / SCL | D2 (GPIO4) / D1 (GPIO5) |
+| Senseair S8 — RX / TX | D5 (GPIO14, transmit) / D6 (GPIO12, receive) |
+| Optional SK9822 strip — clock in / data in | D8 (GPIO15) / D7 (GPIO13) |
+
+Power the OLED and BME280 from 3.3 V. Use the USB 5 V supply for the SPS30, S8 and LED strip, and connect all grounds together. Connect SPS30 pin 4 (`SEL`) to ground to select I²C. The configured I²C addresses are `0x3C` (OLED), `0x69` (SPS30) and `0x76` (BME280).
+
+## Flash the firmware for the first time
+
+ESPHome turns a configuration file into the program that runs on the NodeMCU. This project includes the configuration and display font. The steps below use **Home Assistant OS** and a USB data cable.
+
+1. In Home Assistant, open **Settings → Apps**, find **ESPHome Device Builder** in the app store, install it and start it. Open its web interface.
+2. Copy [vozduhan.yaml](vozduhan.yaml) and the entire [fonts folder](fonts/) into Home Assistant’s `/config/esphome/` folder. For example, with the **Samba share** app you can open the shared `config` folder from your computer and copy both items into `esphome`. The font should end up at `/config/esphome/fonts/LiberationSans-Bold.ttf`.
+3. In Device Builder, open **Secrets**. Add the keys below, replacing the example values with your own. If a key already exists, use its existing value or update it intentionally. Use a 2.4 GHz Wi-Fi network. The OTA password is a password you choose for future firmware updates.
+
+   ```yaml
+   wifi_ssid: "Your Wi-Fi network name"
+   wifi_password: "Your Wi-Fi password"
+   ota_password: "Choose a firmware update password"
+   ```
+
+4. Refresh Device Builder and open **Edit** on the Vozduhan card. At the top of the file, set `led_count` to `"1"`, `"2"` or `"3"` to match the strip. The default is one LED. The optional `temperature_offset` adjusts the BME280 reading in °C and defaults to `"-2.0"`. Save any changes.
+5. Plug the NodeMCU into the **computer running Home Assistant OS** using the USB data cable. On the Vozduhan card choose **Install**, select the USB option for the computer running Device Builder, and choose the board’s serial port. Wait for the upload to finish. If you cannot identify the port, unplug the board, check which entry disappears, then reconnect it.
+6. After the board restarts, look for readings on the OLED. In Home Assistant, open **Settings → Devices & services** and configure the discovered ESPHome device. If discovery misses it, choose **Add integration → ESPHome** and enter `vozduhan.local` or the station’s IP address. For later updates, choose **Install → Wirelessly** while the station is online.
+
+If you already use ESPHome on your computer, open a terminal in the folder containing `vozduhan.yaml`, `secrets.yaml` and `fonts/`. Connect the board to that computer and run `esphome run vozduhan.yaml`. Choose its USB port when prompted. This configuration was built and installed with ESPHome 2026.6.5. [Official ESPHome setup guide](https://esphome.io/install/getting-started/)
+
+## Reading the monitor
+
+The screen shows CO₂ in ppm, PM2.5 in µg/m³, temperature, relative humidity and pressure in mmHg. A missing reading appears as `--` at startup or after 60 seconds without an update. The particle index in Home Assistant is an estimate based on the latest PM2.5 sample. In automatic mode the LED follows the worse of the CO₂ and particle levels. Blue means the station is waiting for data, unless an available sensor already calls for a warning.
+
+## Model credits
+
+The enclosure is a remix of Al-Hala’s Environment Monitor Housing, which credits earlier designs by and7ey and localhorst. Vozduhan changes the internal layout, board mounts and display lids to fit this sensor set. The enclosure is shared under CC BY-SA 4.0. [Original model](https://www.printables.com/model/1191088) · [Enclosure licence](https://creativecommons.org/licenses/by-sa/4.0/) · [Optional front-panel 5 mm LED holder](https://www.printables.com/model/625992-5mm-led-holder/files)
