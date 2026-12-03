@@ -1,6 +1,6 @@
 # Пример вкладки Lovelace для станции Vozduhan (совместим с темой Pi5 Bubble)
 # Перед добавлением подключите ресурс:
-#   URL: /local/vozduhan-air-card/vozduhan-air-card.js?v=1.0.0
+#   URL: /local/vozduhan-air-card/vozduhan-air-card.js?v=1.1.0
 #   Тип: JavaScript-модуль
 
 title: Качество воздуха
@@ -21,7 +21,7 @@ sections:
   - type: grid
     cards:
       - type: custom:vozduhan-air-card
-        title: Качество воздуха
+        language: ru
         subtitle: Гостиная · Vozduhan
         layout: full
         show_controls: true

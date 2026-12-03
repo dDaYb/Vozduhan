@@ -3,7 +3,58 @@
  * Custom Web Component tailored for Pi5 Bubble theme (dark & light) and ESPHome Vozduhan station.
  */
 
-const CARD_VERSION = '1.0.0';
+const CARD_VERSION = '1.1.0';
+
+const ENGLISH = {
+  'Отлично': 'Excellent',
+  'Свежий и чистый воздух': 'Fresh, clean air',
+  'Умеренно': 'Moderate',
+  'Допустимое качество воздуха': 'Acceptable air quality',
+  'Душно': 'Stuffy',
+  'Пора проветрить комнату': 'Time to air out the room',
+  'Плохо': 'Poor',
+  'Воздух тяжёлый — откройте окно': 'Stale air — open a window',
+  'Опасно': 'Hazardous',
+  'Критически низкое качество воздуха': 'Critically poor air quality',
+  'Нет данных': 'No data',
+  'Ожидание показаний датчиков': 'Waiting for sensor readings',
+  'Свежо': 'Fresh',
+  'Норма': 'Normal',
+  'Очень сухо': 'Very dry',
+  'Суховато': 'Slightly dry',
+  'Комфорт': 'Comfortable',
+  'Влажно': 'Humid',
+  'Прохладно': 'Cool',
+  'Тепло': 'Warm',
+  'Жарко': 'Hot',
+  'Пониженное': 'Low',
+  'Повышенное': 'High',
+  'Качество воздуха': 'Air quality',
+  'Гостиная · Vozduhan': 'Living room · Vozduhan',
+  'Климат': 'Climate',
+  'Давл.': 'Pressure',
+  'Открыть историю AQI': 'Open AQI history',
+  'индекс': 'score',
+  'мкг/м³': 'µg/m³',
+  'мкг': 'µg/m³',
+  'Температура': 'Temperature',
+  'Влажность': 'Humidity',
+  'Давление': 'Pressure',
+  'Цвет и яркость': 'Color and brightness',
+  'Авто-цвет': 'Auto color',
+  'Продувка': 'Clean fan',
+  'Старт ✓': 'Started ✓',
+  'Ещё раз?': 'Confirm?',
+  'мин': 'min',
+  'макс': 'max',
+  'нет связи': 'offline',
+  'гПа': 'hPa',
+  'мм': 'mmHg',
+  'мм рт.': 'mmHg',
+  'влажность': 'humidity',
+  'Ожидание телеметрии...': 'Waiting for readings...',
+  'Пыль': 'Particles',
+};
 
 const DEFAULT_ENTITIES = {
   co2: 'sensor.gostinaia_datchik_kachestva_vozdukha_co2',
@@ -206,47 +257,62 @@ function pressureValues(hass, entityId) {
   return { mmHg, hPa, hint, color };
 }
 
-function buildAdvice(co2, pm25, aqi, humidity, temp) {
+function buildAdvice(co2, pm25, aqi, humidity, temp, english) {
   if (co2 !== null && co2 >= 1600) {
     return {
       tone: '#ef4444',
-      text: `Критически высокий CO₂ (${Math.round(co2)} ppm) — срочно откройте окно или включите приток.`,
+      text: english
+        ? `Critically high CO₂ (${Math.round(co2)} ppm). Open a window or increase ventilation.`
+        : `Критически высокий CO₂ (${Math.round(co2)} ppm) — срочно откройте окно или включите приток.`,
     };
   }
   if (co2 !== null && co2 >= 1200) {
-    const extra = humidity !== null && humidity < 30 ? ' И очень сухо — поможет увлажнитель.' : '';
+    const dryAir = english ? ' The air is also dry; a humidifier can help.' : ' И очень сухо — поможет увлажнитель.';
+    const extra = humidity !== null && humidity < 30 ? dryAir : '';
     return {
       tone: '#f97316',
-      text: `Пора проветрить: CO₂ поднялся до ${Math.round(co2)} ppm.${extra}`,
+      text: english
+        ? `Time to ventilate: CO₂ is at ${Math.round(co2)} ppm.${extra}`
+        : `Пора проветрить: CO₂ поднялся до ${Math.round(co2)} ppm.${extra}`,
     };
   }
   if (pm25 !== null && pm25 > 35.4) {
     return {
       tone: '#f97316',
-      text: `Повышена концентрация пыли PM2.5 (${pm25.toFixed(1)} мкг/м³, AQI ${Math.round(aqi ?? 0)}) — желательна фильтрация.`,
+      text: english
+        ? `Elevated PM2.5 (${pm25.toFixed(1)} µg/m³, AQI ${Math.round(aqi ?? 0)}). Consider air filtration.`
+        : `Повышена концентрация пыли PM2.5 (${pm25.toFixed(1)} мкг/м³, AQI ${Math.round(aqi ?? 0)}) — желательна фильтрация.`,
     };
   }
   if (humidity !== null && humidity < 30) {
     return {
       tone: '#eab308',
-      text: `Воздух очень сухой (${humidity.toFixed(0)}%) — для комфорта лучше включить увлажнитель (норма 40–60%).`,
+      text: english
+        ? `Very dry air (${humidity.toFixed(0)}%). A humidifier can help bring humidity toward 40–60%.`
+        : `Воздух очень сухой (${humidity.toFixed(0)}%) — для комфорта лучше включить увлажнитель (норма 40–60%).`,
     };
   }
   if (co2 !== null && co2 >= 800) {
     return {
       tone: '#eab308',
-      text: `Умеренный CO₂ (${Math.round(co2)} ppm) — лёгкое проветривание вернёт свежесть.`,
+      text: english
+        ? `Moderate CO₂ (${Math.round(co2)} ppm). Briefly air out the room.`
+        : `Умеренный CO₂ (${Math.round(co2)} ppm) — лёгкое проветривание вернёт свежесть.`,
     };
   }
   if (temp !== null && temp > 26.5) {
     return {
       tone: '#eab308',
-      text: `В комнате тепло (${temp.toFixed(1)}°C) при чистом воздухе.`,
+      text: english
+        ? `The room is warm (${temp.toFixed(1)}°C) and the air is clean.`
+        : `В комнате тепло (${temp.toFixed(1)}°C) при чистом воздухе.`,
     };
   }
   return {
     tone: '#22c55e',
-    text: 'Воздух свежий, чистый по частицам и в комфортном балансе.',
+    text: english
+      ? `Fresh air, low particle levels and comfortable humidity.`
+      : 'Воздух свежий, чистый по частицам и в комфортном балансе.',
   };
 }
 
@@ -314,10 +380,17 @@ class VozduhanAirCard extends HTMLElement {
     this._confirmTimer = null;
   }
 
+  static getConfigElement() {
+    return document.createElement('vozduhan-air-card-editor');
+  }
+
+  _t(text) {
+    return this._config.language === 'en' ? (ENGLISH[text] ?? text) : text;
+  }
+
   static getStubConfig() {
     return {
-      title: 'Качество воздуха',
-      subtitle: 'Гостиная · Vozduhan',
+      language: 'ru',
       layout: 'full',
       show_controls: true,
       show_sparklines: true,
@@ -329,6 +402,7 @@ class VozduhanAirCard extends HTMLElement {
 
   setConfig(config) {
     this._config = {
+      language: config?.language === 'en' ? 'en' : 'ru',
       title: config?.title ?? 'Качество воздуха',
       subtitle: config?.subtitle ?? 'Гостиная · Vozduhan',
       layout: config?.layout === 'compact' ? 'compact' : 'full',
@@ -1235,8 +1309,8 @@ class VozduhanAirCard extends HTMLElement {
             <div class="vz-compact-metrics">
               <div class="vz-cm-pill"><span class="vz-cm-k">CO₂</span><span class="vz-cm-v" id="cm-co2">—</span></div>
               <div class="vz-cm-pill"><span class="vz-cm-k">PM2.5</span><span class="vz-cm-v" id="cm-pm25">—</span></div>
-              <div class="vz-cm-pill"><span class="vz-cm-k">Климат</span><span class="vz-cm-v" id="cm-th">—</span></div>
-              <div class="vz-cm-pill"><span class="vz-cm-k">Давл.</span><span class="vz-cm-v" id="cm-press">—</span></div>
+              <div class="vz-cm-pill"><span class="vz-cm-k">${this._t('Климат')}</span><span class="vz-cm-v" id="cm-th">—</span></div>
+              <div class="vz-cm-pill"><span class="vz-cm-k">${this._t('Давл.')}</span><span class="vz-cm-v" id="cm-press">—</span></div>
             </div>
           </div>
         </ha-card>
@@ -1287,7 +1361,7 @@ class VozduhanAirCard extends HTMLElement {
           </div>
 
           <div class="vz-hero">
-            <div class="vz-ring-box" id="hero-ring" title="Открыть историю AQI">
+            <div class="vz-ring-box" id="hero-ring" title="${this._t('Открыть историю AQI')}">
               <svg class="vz-ring-svg" viewBox="0 0 120 120">
                 <circle class="vz-ring-track" cx="60" cy="60" r="46"
                   stroke-dasharray="216.77 289.03" transform="rotate(135 60 60)"/>
@@ -1297,7 +1371,7 @@ class VozduhanAirCard extends HTMLElement {
               </svg>
               <div class="vz-ring-center">
                 <span class="vz-ring-score" id="ring-score">—</span>
-                <span class="vz-ring-caption">индекс</span>
+                <span class="vz-ring-caption">${this._t('индекс')}</span>
               </div>
             </div>
             <div class="vz-hero-info">
@@ -1331,7 +1405,7 @@ class VozduhanAirCard extends HTMLElement {
               </div>
               <div class="vz-val-row">
                 <span class="vz-val" id="val-pm25">—</span>
-                <span class="vz-unit">мкг/м³</span>
+                <span class="vz-unit">${this._t('мкг/м³')}</span>
               </div>
               <div class="vz-scale-wrap">
                 <div class="vz-scale-bar vz-scale-pm"></div>
@@ -1366,17 +1440,17 @@ class VozduhanAirCard extends HTMLElement {
 
           <div class="vz-climate">
             <div class="vz-cl-tile" id="tile-temp">
-              <span class="vz-cl-top">${svgIcon(ICONS.temp, 14)} Температура</span>
+              <span class="vz-cl-top">${svgIcon(ICONS.temp, 14)} ${this._t('Температура')}</span>
               <span class="vz-cl-val" id="val-temp">—</span>
               <span class="vz-cl-hint" id="hint-temp">—</span>
             </div>
             <div class="vz-cl-tile" id="tile-hum">
-              <span class="vz-cl-top">${svgIcon(ICONS.humidity, 14)} Влажность</span>
+              <span class="vz-cl-top">${svgIcon(ICONS.humidity, 14)} ${this._t('Влажность')}</span>
               <span class="vz-cl-val" id="val-hum">—</span>
               <span class="vz-cl-hint" id="hint-hum">—</span>
             </div>
             <div class="vz-cl-tile" id="tile-press">
-              <span class="vz-cl-top">${svgIcon(ICONS.pressure, 14)} Давление</span>
+              <span class="vz-cl-top">${svgIcon(ICONS.pressure, 14)} ${this._t('Давление')}</span>
               <span class="vz-cl-val" id="val-press">—</span>
               <span class="vz-cl-hint" id="hint-press">—</span>
             </div>
@@ -1399,18 +1473,18 @@ class VozduhanAirCard extends HTMLElement {
                        <span class="vz-led-swatch" id="led-swatch"></span>
                        <span class="vz-ctrl-text" id="led-label">LED</span>
                      </button>
-                     <button class="vz-ctrl-more" id="btn-led-more" type="button" title="Цвет и яркость">${svgIcon(ICONS.dots, 15)}</button>
+                     <button class="vz-ctrl-more" id="btn-led-more" type="button" title="${this._t('Цвет и яркость')}">${svgIcon(ICONS.dots, 15)}</button>
                    </div>
                    <button class="vz-ctrl-btn" id="btn-auto" type="button">
                      <span class="vz-ctrl-left">
                        ${svgIcon(ICONS.palette, 15)}
-                       <span class="vz-ctrl-text" id="auto-label">Авто-цвет</span>
+                       <span class="vz-ctrl-text" id="auto-label">${this._t('Авто-цвет')}</span>
                      </span>
                    </button>
                    <button class="vz-ctrl-btn" id="btn-clean" type="button">
                      <span class="vz-ctrl-left">
                        ${svgIcon(ICONS.fan, 15)}
-                       <span class="vz-ctrl-text" id="clean-label">Продувка</span>
+                       <span class="vz-ctrl-text" id="clean-label">${this._t('Продувка')}</span>
                      </span>
                    </button>
                  </div>`
@@ -1468,12 +1542,12 @@ class VozduhanAirCard extends HTMLElement {
     btn.classList.remove('confirming', 'active');
     if (now < this._cleanSentUntil) {
       btn.classList.add('active');
-      lbl.textContent = 'Старт ✓';
+      lbl.textContent = this._t('Старт ✓');
     } else if (now < this._cleanConfirmUntil) {
       btn.classList.add('confirming');
-      lbl.textContent = 'Ещё раз?';
+      lbl.textContent = this._t('Ещё раз?');
     } else {
-      lbl.textContent = 'Продувка';
+      lbl.textContent = this._t('Продувка');
     }
   }
 
@@ -1499,8 +1573,8 @@ class VozduhanAirCard extends HTMLElement {
       }
       lineEl.setAttribute('d', paths.line);
       areaEl.setAttribute('d', paths.area);
-      if (minEl) minEl.textContent = `мин ${paths.min.toFixed(decimals)}`;
-      if (maxEl) maxEl.textContent = `макс ${paths.max.toFixed(decimals)}`;
+      if (minEl) minEl.textContent = `${this._t('мин')} ${paths.min.toFixed(decimals)}`;
+      if (maxEl) maxEl.textContent = `${this._t('макс')} ${paths.max.toFixed(decimals)}`;
     };
 
     const co2 = numState(this._hass, e.co2);
@@ -1540,16 +1614,17 @@ class VozduhanAirCard extends HTMLElement {
     this.style.setProperty('--vz-rgb', overall.rgb);
 
     const titleEl = q('card-title');
-    if (titleEl) titleEl.textContent = this._config.title;
+    if (titleEl) titleEl.textContent = this._config.title === 'Качество воздуха' ? this._t(this._config.title) : this._config.title;
     const subEl = q('card-subtitle');
     if (subEl) {
-      subEl.textContent = isOnline ? this._config.subtitle : `${this._config.subtitle} · нет связи`;
+      const subtitle = this._config.subtitle === 'Гостиная · Vozduhan' ? this._t(this._config.subtitle) : this._config.subtitle;
+      subEl.textContent = isOnline ? subtitle : `${subtitle} · ${this._t('нет связи')}`;
     }
     const dotEl = q('conn-dot');
     if (dotEl) dotEl.classList.toggle('offline', !isOnline);
 
     const badgeEl = q('status-badge');
-    if (badgeEl) badgeEl.textContent = overall.label;
+    if (badgeEl) badgeEl.textContent = this._t(overall.label);
 
     const score = computeComfortScore(co2, aqi, hum);
     const arcEl = q('ring-arc');
@@ -1569,7 +1644,7 @@ class VozduhanAirCard extends HTMLElement {
       const cmTh = q('cm-th');
       const cmPr = q('cm-press');
       if (cmCo2) cmCo2.innerHTML = co2 !== null ? `${Math.round(co2)} <small>ppm</small>` : '—';
-      if (cmPm) cmPm.innerHTML = pm25 !== null ? `${pm25.toFixed(1)} <small>мкг</small>` : '—';
+      if (cmPm) cmPm.innerHTML = pm25 !== null ? `${pm25.toFixed(1)} <small>${this._t('мкг')}</small>` : '—';
       if (cmTh) {
         const tStr = temp !== null ? `${temp.toFixed(1)}°` : '—';
         const hStr = hum !== null ? `${Math.round(hum)}%` : '—';
@@ -1578,8 +1653,8 @@ class VozduhanAirCard extends HTMLElement {
       if (cmPr) {
         cmPr.innerHTML = press
           ? this._config.pressure_unit === 'hPa'
-            ? `${Math.round(press.hPa)} <small>гПа</small>`
-            : `${Math.round(press.mmHg)} <small>мм</small>`
+            ? `${Math.round(press.hPa)} <small>${this._t('гПа')}</small>`
+            : `${Math.round(press.mmHg)} <small>${this._t('мм')}</small>`
           : '—';
       }
       return;
@@ -1592,23 +1667,23 @@ class VozduhanAirCard extends HTMLElement {
     const tMeta = tempMeta(temp);
 
     const hlEl = q('hero-headline');
-    if (hlEl) hlEl.textContent = overall.headline;
+    if (hlEl) hlEl.textContent = this._t(overall.headline);
 
     const subHlEl = q('hero-sub');
     if (subHlEl) {
       const parts = [];
       if (co2 !== null) parts.push(`CO₂ ${Math.round(co2)} ppm`);
       if (aqi !== null) parts.push(`US AQI ${Math.round(aqi)}`);
-      if (hum !== null) parts.push(`влажность ${Math.round(hum)}%`);
-      subHlEl.textContent = parts.length ? parts.join(' · ') : 'Ожидание телеметрии...';
+      if (hum !== null) parts.push(`${this._t('влажность')} ${Math.round(hum)}%`);
+      subHlEl.textContent = parts.length ? parts.join(' · ') : this._t('Ожидание телеметрии...');
     }
 
     const chipsEl = q('hero-chips');
     if (chipsEl) {
       const chips = [
-        { dot: co2Obj.color, text: `CO₂: ${co2Label(cLvl)}` },
-        { dot: pmObj.color, text: `Пыль: ${pmObj.label}` },
-        { dot: hMeta.color, text: `Влажность: ${hMeta.text}` },
+        { dot: co2Obj.color, text: `CO₂: ${this._t(co2Label(cLvl))}` },
+        { dot: pmObj.color, text: `${this._t('Пыль')}: ${this._t(pmObj.label)}` },
+        { dot: hMeta.color, text: `${this._t('Влажность')}: ${this._t(hMeta.text)}` },
       ];
       chipsEl.innerHTML = chips
         .map(
@@ -1624,7 +1699,7 @@ class VozduhanAirCard extends HTMLElement {
     const thumbCo2 = q('thumb-co2');
     if (valCo2) valCo2.textContent = co2 !== null ? Math.round(co2).toString() : '—';
     if (pillCo2) {
-      pillCo2.textContent = co2Label(cLvl);
+      pillCo2.textContent = this._t(co2Label(cLvl));
       pillCo2.style.color = co2Obj.color;
       pillCo2.style.background = `rgba(${co2Obj.rgb}, 0.16)`;
     }
@@ -1655,7 +1730,7 @@ class VozduhanAirCard extends HTMLElement {
     const setPmItem = (valId, barId, v) => {
       const ve = q(valId);
       const be = q(barId);
-      if (ve) ve.innerHTML = v !== null ? `${v.toFixed(1)} <small>мкг</small>` : '—';
+      if (ve) ve.innerHTML = v !== null ? `${v.toFixed(1)} <small>${this._t('мкг')}</small>` : '—';
       if (be) be.style.width = v !== null ? `${clamp((v / maxPm) * 100, 6, 100).toFixed(0)}%` : '0%';
     };
     setPmItem('val-pm1', 'bar-pm1', pm1);
@@ -1668,7 +1743,7 @@ class VozduhanAirCard extends HTMLElement {
     const hintTemp = q('hint-temp');
     if (valTemp) valTemp.innerHTML = temp !== null ? `${temp.toFixed(1)} <small>°C</small>` : '—';
     if (hintTemp) {
-      hintTemp.textContent = tMeta.text;
+      hintTemp.textContent = this._t(tMeta.text);
       hintTemp.style.color = tMeta.color;
     }
 
@@ -1676,7 +1751,7 @@ class VozduhanAirCard extends HTMLElement {
     const hintHum = q('hint-hum');
     if (valHum) valHum.innerHTML = hum !== null ? `${hum.toFixed(1)} <small>%</small>` : '—';
     if (hintHum) {
-      hintHum.textContent = hMeta.text;
+      hintHum.textContent = this._t(hMeta.text);
       hintHum.style.color = hMeta.color;
     }
 
@@ -1688,19 +1763,19 @@ class VozduhanAirCard extends HTMLElement {
         hintPress.textContent = '—';
         hintPress.style.color = 'var(--vz-muted)';
       } else if (this._config.pressure_unit === 'hPa') {
-        valPress.innerHTML = `${Math.round(press.hPa)} <small>гПа</small>`;
-        hintPress.textContent = `${Math.round(press.mmHg)} мм рт.`;
+        valPress.innerHTML = `${Math.round(press.hPa)} <small>${this._t('гПа')}</small>`;
+        hintPress.textContent = `${Math.round(press.mmHg)} ${this._t('мм рт.')}`;
         hintPress.style.color = press.color;
       } else {
-        valPress.innerHTML = `${Math.round(press.mmHg)} <small>мм</small>`;
-        hintPress.textContent = `${Math.round(press.hPa)} гПа`;
+        valPress.innerHTML = `${Math.round(press.mmHg)} <small>${this._t('мм')}</small>`;
+        hintPress.textContent = `${Math.round(press.hPa)} ${this._t('гПа')}`;
         hintPress.style.color = press.color;
       }
     }
 
     // Advice
     if (this._config.show_advice) {
-      const adv = buildAdvice(co2, pm25, aqi, hum, temp);
+      const adv = buildAdvice(co2, pm25, aqi, hum, temp, this._config.language === 'en');
       const advTxt = q('advice-text');
       const advIco = q('advice-ico');
       if (advTxt) advTxt.textContent = adv.text;
@@ -1734,6 +1809,37 @@ class VozduhanAirCard extends HTMLElement {
 
     this._updateSparklines();
   }
+}
+
+class VozduhanAirCardEditor extends HTMLElement {
+  constructor() {
+    super();
+    const root = this.attachShadow({ mode: 'open' });
+    root.innerHTML = `
+      <style>
+        label { display: grid; gap: 8px; padding: 12px 0; }
+        select { font: inherit; color: inherit; background: var(--card-background-color, white); padding: 8px; }
+      </style>
+      <label>Language / Язык
+        <select><option value="ru">Русский</option><option value="en">English</option></select>
+      </label>`;
+    this.select = root.querySelector('select');
+    this.select.addEventListener('change', () => {
+      this.config = { ...this.config, language: this.select.value };
+      this.dispatchEvent(new CustomEvent('config-changed', {
+        detail: { config: this.config }, bubbles: true, composed: true,
+      }));
+    });
+  }
+
+  setConfig(config) {
+    this.config = config;
+    this.select.value = config.language === 'en' ? 'en' : 'ru';
+  }
+}
+
+if (!customElements.get('vozduhan-air-card-editor')) {
+  customElements.define('vozduhan-air-card-editor', VozduhanAirCardEditor);
 }
 
 if (!customElements.get('vozduhan-air-card')) {

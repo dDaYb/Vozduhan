@@ -111,20 +111,22 @@ The screen shows CO₂ in ppm, PM2.5 in µg/m³, temperature, relative humidity 
 
 ![Vozduhan card in Home Assistant showing CO₂, particles, room conditions and LED controls](images/home-assistant-card.png)
 
-![English translation of the same card with example readings](images/home-assistant-card-en.png)
+![English version of the same card with example readings](images/home-assistant-card-en.png)
 
-This preview shows the full card with example readings and simulated history. The large dial combines several readings into a comfort score. The PM2.5 tile shows the particle AQI separately. The card includes 24-hour trends, room conditions, LED controls and an SPS30 fan-cleaning button. The installed card uses the Russian labels in the first image. The second image translates them into English for reference.
+This preview shows the full card with example readings and simulated history. The large dial combines several readings into a comfort score. The PM2.5 tile shows the particle AQI separately. The card includes 24-hour trends, room conditions, LED controls and an SPS30 fan-cleaning button. To switch between the two languages, edit the card, open its visual editor, choose **English** or **Русский** under **Language / Язык**, then save. Each card has its own setting. Existing cards default to Russian. In YAML, set `language: en` or `language: ru`.
 
 ### Install the card
 
 1. Add the station to Home Assistant using the ESPHome integration. Open **Settings → Devices & services → ESPHome**, select your Vozduhan device and check that its CO₂ and PM2.5 readings are updating.
 2. Download [vozduhan-air-card.js](lovelace/vozduhan-air-card.js) using GitHub’s **Download raw file** button. Copy it to `/config/www/vozduhan-air-card/vozduhan-air-card.js` on your Home Assistant server. Create the folders if needed. If you have just created `www` for the first time, restart Home Assistant.
-3. In your Home Assistant user profile, enable **Advanced mode**. As an administrator, open **Settings → Dashboards → ⋮ → Resources → Add resource**. Enter `/local/vozduhan-air-card/vozduhan-air-card.js?v=1.0.0`, select **JavaScript module**, save and refresh the browser. [Official resource setup guide](https://contributors.home-assistant.io/frontend/custom-ui/resources/)
+3. In your Home Assistant user profile, enable **Advanced mode**. As an administrator, open **Settings → Dashboards → ⋮ → Resources → Add resource**. Enter `/local/vozduhan-air-card/vozduhan-air-card.js?v=1.1.0`, select **JavaScript module**, save and refresh the browser. [Official resource setup guide](https://contributors.home-assistant.io/frontend/custom-ui/resources/)
+   **Updating from 1.0.0?** Copy the new JavaScript file over the old one, edit the existing resource URL to end in `?v=1.1.0`, then reload the dashboard.
+
 4. Open an editable dashboard, choose **Edit dashboard → Add card → Manual**, and paste the YAML below. Replace each example entity ID on the right with the ID from your station. Find it by opening the entity on the device page and selecting its settings. Keep the keys on the left as shown.
 
 ```yaml
 type: custom:vozduhan-air-card
-title: Качество воздуха
+language: en
 subtitle: Demo · Vozduhan
 layout: full
 show_controls: true

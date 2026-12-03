@@ -32,7 +32,9 @@ ESPHome builds the program for the NodeMCU from the included configuration. The 
 
 ![Vozduhan Home Assistant card with example readings](images/home-assistant-card.png)
 
-![English translation of the same card with example readings](images/home-assistant-card-en.png)
+![English version of the same card with example readings](images/home-assistant-card-en.png)
+
+Choose **English** or **Русский** in the card settings.
 
 [Install the dashboard card and connect your sensors](https://github.com/dDaYb/Vozduhan#home-assistant-dashboard-card)
 
