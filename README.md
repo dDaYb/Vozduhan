@@ -36,15 +36,24 @@ The S8 rests on the shelf next to the perforated wall. The side and end walls ho
 
 The prototype photos show the previous mount. The revised mount has been checked in CAD and still needs a test print.
 
-### Controller boards and BME280
+### Controller mounting and USB access
 
-![NodeMCU v3 in the base, the six-pin GY-BME280 above its pocket, two ESP32 layouts and a LOLIN D1 mini](images/base-board-options.jpg)
+![Controller boards in the printed base, sensor modules, and a front view of the S3 USB opening](images/base-board-options.jpg)
 
-The top row shows the project's ESP8266 and GY-BME280 CAD models. The sensor is lifted out of its pocket in the close-up so you can see its orientation.
+The two support rails in the printable base have four Ø2.5 mm holes on a **26 × 53 mm** pattern. The rail tops are 6.50 mm above the outside bottom. The cable window in the opposite wall from the removable front panel is **18 × 12 mm**. Its lower edge is 2.89 mm above the outside bottom.
 
-The middle row compares two simplified ESP32 layouts in the same base. The DevKitC V4 has one centred Micro-USB port. The S3 board has two offset ports, so check which one your cable needs to reach. Before using either board, check the mounting points and cable opening on your print and adapt the ESPHome board and pin settings. Physical fit is unverified for both ESP32 variants. [DevKitC V4 drawing](https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf) · [S3-DevKitC-1 v1.0 drawing](https://dl.espressif.com/dl/DXF_ESP32-S3-DevKitC-1_V1_20210312CB.pdf)
+| Board | How it sits in the base | USB access |
+| --- | --- | --- |
+| NodeMCU v3 (ESP8266) | The project board uses the four-hole pattern. In the assembly it sits component-side down, with the headers up. | Its Micro-USB socket faces the window. |
+| LOLIN D1 mini v3.1.0 | Its two diagonal holes do not match the base. The rails can support it, but a carrier is needed to hold it in the position shown. | The slightly off-centre Micro-USB socket clears the window. |
+| ESP32-DevKitC V4 | Its 48.26 mm PCB is shorter than the 53 mm hole spacing. It rests across the rails and needs its own retention. | The central Micro-USB socket clears the window. |
+| ESP32-S3-DevKitC-1 v1.0 | The PCB clears the base in the position shown. It has no matching four-hole pattern and needs its own retention. | With the board centred, each port is partly behind the wall. Choose a port before designing a carrier or revising the opening. |
 
-The bottom row shows a simplified LOLIN D1 mini v3.1.0 (ESP8266) in the same base, with a closer view of its Micro-USB port. The board measures 34.2 × 25.6 mm. Its proposed mounting position and cable clearance still need a physical fit check. [WEMOS board specifications](https://docs.wemos.cc/en/latest/d1/d1_mini_3.1.0.html)
+**How the fit was checked.** The three alternative boards are centred across the base, component-side up, with their PCB undersides on the rail tops and their USB-side PCB edges 7.5 mm behind the outside face of the wall. The PCB envelope of each board clears the printable base in this position. A section 0.30 mm below the rail tops crosses header pin locations on all three boards. Downward pins or solder tails at those locations hit plastic. A carrier must provide clearance beneath the headers as well as retain the board. The depicted sockets are recessed about 6.4 mm. The USB check projects a 7.5 × 3.2 mm connector envelope straight through the wall. The S3 port centres are 6.7 mm either side of the board centreline. The wall masks about 1.4–1.5 mm of the outer side of each connector envelope. Plug overmoulds vary. Check your cable, header orientation and board revision before printing a carrier.
+
+The Blender scene includes the controller layouts, a six-pin GY-BME280, Senseair S8 LP, SPS30, 0.91- and 0.96-inch OLEDs, a 30 × 70 mm perfboard, a 5 mm LED and an SK9822 strip. It combines project CAD, Espressif RF-module geometry and reconstructed board details. Component finishes, connector shells and LED packages are visual approximations. The supplied firmware targets NodeMCU v3. [Download the Blender scene](cad/Vozduhan_electronics.blend)
+
+Board references and model credits · [LOLIN D1 mini v3.1.0](https://www.wemos.cc/en/latest/d1/d1_mini_3.1.0.html) · [DevKitC V4 drawing](https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf) · [S3 v1.0 drawing](https://dl.espressif.com/dl/DXF_ESP32-S3-DevKitC-1_V1_20210312CB.pdf) · [S3 USB placement DXF](https://dl.espressif.com/dl/DXF_ESP32-S3-DevKitC-1_V1_20210312CB.dxf) · [Espressif KiCad library](https://github.com/espressif/kicad-libraries) · [Espressif model licence, CC BY-SA 4.0 with exception](https://github.com/espressif/kicad-libraries/blob/main/LICENSE.md).
 
 ## Electronics and wiring
 
