@@ -11,8 +11,8 @@
     dusty: { co2: 680, pm25: 64, aqi: 157, humidity: 38 },
   };
   const labels = {
-    en: ['Interactive demo with simulated readings and history. Buttons affect only this browser preview. For illustration only; do not use it to assess actual air quality.', 'Scenario', 'Layout', 'Fresh air', 'High CO₂', 'High PM2.5', 'Full', 'Compact', 'Install this card', 'Demo fan cleaning started.'],
-    ru: ['Интерактивный пример со смоделированными показаниями и историей. Кнопки действуют только в этом окне. Эти данные предназначены для демонстрации и не подходят для оценки реального качества воздуха.', 'Сценарий', 'Вид', 'Свежий воздух', 'Высокий CO₂', 'Высокий PM2.5', 'Полный', 'Компактный', 'Установка карточки', 'В демо запущена очистка вентилятора.'],
+    en: ['Beta project. Interactive demo with simulated readings and history. Buttons affect only this browser preview. For illustration only; do not use it to assess actual air quality.', 'Scenario', 'Layout', 'Fresh air', 'High CO₂', 'High PM2.5', 'Full', 'Compact', 'Install this card', 'Demo fan cleaning started.'],
+    ru: ['Проект в бета-версии. Интерактивный пример со смоделированными показаниями и историей. Кнопки действуют только в этом окне. Эти данные предназначены для демонстрации и не подходят для оценки реального качества воздуха.', 'Сценарий', 'Вид', 'Свежий воздух', 'Высокий CO₂', 'Высокий PM2.5', 'Полный', 'Компактный', 'Установка карточки', 'В демо запущена очистка вентилятора.'],
   };
   const units = { co2: 'ppm', pm1: 'µg/m³', pm25: 'µg/m³', pm4: 'µg/m³', pm10: 'µg/m³', temperature: '°C', humidity: '%', pressure: 'mmHg' };
   const entities = {};

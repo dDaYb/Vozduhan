@@ -12,6 +12,10 @@ Vozduhan shows air quality on a small desk display and sends readings to Home As
 
 ![Printed monitor with the screen and status light on](images/printed_assembly.jpg)
 
+**Beta hardware and firmware.** The photographed prototype has been printed, assembled and tested. Check the fit and pinout of your own modules before assembly.
+
+**Electrical safety.** A wiring fault or short circuit can overheat wires and start a fire. Disconnect USB power before soldering or changing connections. Before first power-up, inspect for solder bridges, check polarity and check for a short between each supply rail and ground. Use a protected 5 V USB supply and supervise the first power-up. Disconnect power immediately if any part becomes unusually hot or smells burnt. You are responsible for checking and testing your own build.
+
 ### What to print
 
 For one monitor, print the base, middle section, one lid and the slide-in front panel (`Deckel`). Choose `vozduhan_(Top)_096oled_sk9822` for the pictured build and the supplied firmware. Choose `vozduhan_(Top)` for a 0.91-inch OLED if you plan to adapt the firmware for its smaller screen.
@@ -23,6 +27,10 @@ Use PLA or PETG, 0.2 mm layers, 2–3 walls and 15–20% infill. Place the base 
 Fit the NodeMCU v3 and BME280 in the base. Place the Sensirion SPS30 and Senseair S8 in the middle section with their air openings facing the vents. A 30 × 70 mm perfboard slides in behind the removable front panel. Fit the OLED and optional LEDs in the lid, then press the sections together on their corner pins.
 
 ![Front panel removed to show the perfboard and wiring](images/printed_assembly_perfboard.jpg)
+
+![Senseair S8 LP in the middle section and GY-BME280 in the base, highlighted in green](images/sensor-mounts.png)
+
+The green parts show the two sensor models in their assembled positions. The S8 slides between the upright guides in the middle section. The BME280 sits vertically in the side pocket of the base.
 
 ### First-time firmware setup
 

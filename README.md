@@ -4,6 +4,10 @@ Vozduhan is a USB-powered desktop monitor for CO₂, airborne particles, tempera
 
 ![Assembled Vozduhan with the OLED and status light on](images/printed_assembly.jpg)
 
+**Beta hardware and firmware.** The photographed prototype has been printed, assembled and tested. Check the fit and pinout of your own modules before assembly.
+
+**Electrical safety.** A wiring fault or short circuit can overheat wires and start a fire. Disconnect USB power before soldering or changing connections. Before first power-up, inspect for solder bridges, check polarity and check for a short between each supply rail and ground. Use a protected 5 V USB supply and supervise the first power-up. Disconnect power immediately if any part becomes unusually hot or smells burnt. You are responsible for checking and testing your own build.
+
 ## Print and assemble
 
 Print four pieces: the base, the middle section, **one** display lid and the removable front panel (`Deckel`). Choose the lid before buying the screen. The monitor in the photo uses the **0.96-inch 128×64 OLED lid** with a strip of **1–3 SK9822 LEDs** behind the printed diffuser. The other lid fits a narrow 0.91-inch 128×32 OLED and needs a different display layout in the firmware.
@@ -23,6 +27,10 @@ Use PLA or PETG, 0.2 mm layers, 2–3 walls and 15–20% infill. The parts are d
 4. Fit the OLED in the matching lid. The 0.96-inch version uses four M2 × 3 mm screws. Place the optional strip behind the diffuser, fit the lid and slide the front panel into place.
 
 ![Front panel removed to show the installed perfboard](images/printed_assembly_perfboard.jpg)
+
+![Senseair S8 LP in the middle section and GY-BME280 in the base, highlighted in green](images/sensor-mounts.png)
+
+The green parts show the two sensor models in their assembled positions. The S8 slides between the upright guides in the middle section. The BME280 sits vertically in the side pocket of the base.
 
 ## Electronics and wiring
 
