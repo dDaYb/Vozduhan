@@ -30,9 +30,9 @@ ESPHome builds the program for the NodeMCU from the included configuration. The 
 
 ### Home Assistant card
 
-![Vozduhan Home Assistant card with example readings](images/home-assistant-card.png)
+**[Try the interactive card](https://ddayb.github.io/Vozduhan/)** — switch languages, try different air conditions or toggle the indicator.
 
-![English version of the same card with example readings](images/home-assistant-card-en.png)
+**Demo disclaimer.** Readings and history are simulated. Controls affect only the browser preview. Use your own station to assess actual air quality.
 
 Choose **English** or **Русский** in the card settings.
 

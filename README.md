@@ -109,11 +109,13 @@ The screen shows CO₂ in ppm, PM2.5 in µg/m³, temperature, relative humidity 
 
 ## Home Assistant dashboard card
 
-![Vozduhan card in Home Assistant showing CO₂, particles, room conditions and LED controls](images/home-assistant-card.png)
+**[Try the interactive card](https://ddayb.github.io/Vozduhan/)** — switch languages, try different air conditions or toggle the indicator.
 
-![English version of the same card with example readings](images/home-assistant-card-en.png)
+**Demo disclaimer.** Readings and history are simulated. Controls affect only the browser preview. Use your own station to assess actual air quality.
 
-This preview shows the full card with example readings and simulated history. The large dial combines several readings into a comfort score. The PM2.5 tile shows the particle AQI separately. The card includes 24-hour trends, room conditions, LED controls and an SPS30 fan-cleaning button. To switch between the two languages, edit the card, open its visual editor, choose **English** or **Русский** under **Language / Язык**, then save. Each card has its own setting. Existing cards default to Russian. In YAML, set `language: en` or `language: ru`.
+The large dial combines several readings into a comfort score. The PM2.5 tile shows the particle AQI separately. The card includes 24-hour trends, room conditions, LED controls and an SPS30 fan-cleaning button. To switch between the two languages, edit the card, open its visual editor, choose **English** or **Русский** under **Language / Язык**, then save. Each card has its own setting. Existing cards default to Russian. In YAML, set `language: en` or `language: ru`.
+
+[Russian screenshot](images/home-assistant-card.png) · [English screenshot](images/home-assistant-card-en.png)
 
 ### Install the card
 
