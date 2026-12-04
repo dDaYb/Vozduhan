@@ -30,7 +30,11 @@ Use PLA or PETG, 0.2 mm layers, 2–3 walls and 15–20% infill. The parts are d
 
 ![Senseair S8 LP in the middle section and GY-BME280 in the base, highlighted in green](images/sensor-mounts.png)
 
-The green parts show the two sensor models in their assembled positions. The S8 slides between the upright guides in the middle section. The BME280 sits vertically in the side pocket of the base.
+The S8 rests on the shelf next to the perforated wall. The side and end walls hold the module in place. Two openings beside the pin headers let you route the wires toward the centre of the case. The BME280 sits vertically in the side pocket of the base.
+
+![Senseair S8 LP mount viewed from the wire side, empty and with the module installed](images/middle_s8_led.png)
+
+The prototype photos show the previous mount. The revised mount has been checked in CAD and still needs a test print.
 
 ## Electronics and wiring
 
