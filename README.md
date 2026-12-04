@@ -38,11 +38,13 @@ The prototype photos show the previous mount. The revised mount has been checked
 
 ### Controller boards and BME280
 
-![NodeMCU v3 in the base, the six-pin GY-BME280 above its pocket, and two ESP32 board layouts](images/base-board-options.jpg)
+![NodeMCU v3 in the base, the six-pin GY-BME280 above its pocket, two ESP32 layouts and a LOLIN D1 mini](images/base-board-options.jpg)
 
 The top row shows the project's ESP8266 and GY-BME280 CAD models. The sensor is lifted out of its pocket in the close-up so you can see its orientation.
 
-The bottom row compares two simplified ESP32 layouts in the same base. The DevKitC V4 has one centred Micro-USB port. The S3 board has two offset ports, so check which one your cable needs to reach. Before using either board, check the mounting points and cable opening on your print and adapt the ESPHome board and pin settings. Physical fit is unverified for both ESP32 variants. [DevKitC V4 drawing](https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf) · [S3-DevKitC-1 v1.0 drawing](https://dl.espressif.com/dl/DXF_ESP32-S3-DevKitC-1_V1_20210312CB.pdf)
+The middle row compares two simplified ESP32 layouts in the same base. The DevKitC V4 has one centred Micro-USB port. The S3 board has two offset ports, so check which one your cable needs to reach. Before using either board, check the mounting points and cable opening on your print and adapt the ESPHome board and pin settings. Physical fit is unverified for both ESP32 variants. [DevKitC V4 drawing](https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf) · [S3-DevKitC-1 v1.0 drawing](https://dl.espressif.com/dl/DXF_ESP32-S3-DevKitC-1_V1_20210312CB.pdf)
+
+The bottom row shows a simplified LOLIN D1 mini v3.1.0 (ESP8266) in the same base, with a closer view of its Micro-USB port. The board measures 34.2 × 25.6 mm. Its proposed mounting position and cable clearance still need a physical fit check. [WEMOS board specifications](https://docs.wemos.cc/en/latest/d1/d1_mini_3.1.0.html)
 
 ## Electronics and wiring
 
