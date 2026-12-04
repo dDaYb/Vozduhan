@@ -36,9 +36,17 @@ The S8 rests on the shelf next to the perforated wall. The side and end walls ho
 
 The prototype photos show the previous mount. The revised mount has been checked in CAD and still needs a test print.
 
+### Controller boards and BME280
+
+![NodeMCU v3 in the base, the six-pin GY-BME280 above its pocket, and two ESP32 board layouts](images/base-board-options.jpg)
+
+The top row shows the project's ESP8266 and GY-BME280 CAD models. The sensor is lifted out of its pocket in the close-up so you can see its orientation.
+
+The bottom row compares two simplified ESP32 layouts in the same base. The DevKitC V4 has one centred Micro-USB port. The S3 board has two offset ports, so check which one your cable needs to reach. Before using either board, check the mounting points and cable opening on your print and adapt the ESPHome board and pin settings. Physical fit is unverified for both ESP32 variants. [DevKitC V4 drawing](https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf) · [S3-DevKitC-1 v1.0 drawing](https://dl.espressif.com/dl/DXF_ESP32-S3-DevKitC-1_V1_20210312CB.pdf)
+
 ## Electronics and wiring
 
-The supplied firmware is configured for a NodeMCU v3 (ESP8266), a 0.96-inch SSD1306 I²C OLED, a Sensirion SPS30, a Senseair S8 and a GY-BME280. The base can accommodate other boards, but an ESP32 needs its own board and pin configuration.
+The supplied firmware is configured for a NodeMCU v3 (ESP8266), a 0.96-inch SSD1306 I²C OLED, a Sensirion SPS30, a Senseair S8 and a GY-BME280. The ESP32 layouts above require a separate board and pin configuration.
 
 | Module signal | Connect to NodeMCU |
 | --- | --- |

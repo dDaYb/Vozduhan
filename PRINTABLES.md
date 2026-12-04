@@ -36,6 +36,14 @@ The S8 rests on the shelf next to the perforated wall. The side and end walls ho
 
 The prototype photos show the previous mount. The revised mount has been checked in CAD and still needs a test print.
 
+### Controller boards and BME280
+
+![NodeMCU v3 in the base, the six-pin GY-BME280 above its pocket, and two ESP32 board layouts](images/base-board-options.jpg)
+
+The top row shows the project's ESP8266 and GY-BME280 CAD models. The sensor is lifted out of its pocket in the close-up so you can see its orientation.
+
+The bottom row compares two simplified ESP32 layouts in the same base. The DevKitC V4 has one centred Micro-USB port. The S3 board has two offset ports, so check which one your cable needs to reach. Before using either board, check the mounting points and cable opening on your print and adapt the ESPHome board and pin settings. Physical fit is unverified for both ESP32 variants. [DevKitC V4 drawing](https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf) · [S3-DevKitC-1 v1.0 drawing](https://dl.espressif.com/dl/DXF_ESP32-S3-DevKitC-1_V1_20210312CB.pdf)
+
 ### First-time firmware setup
 
 ESPHome builds the program for the NodeMCU from the included configuration. The project guide walks through installing ESPHome Device Builder, copying the configuration and font, entering Wi-Fi details, flashing over USB and adding the monitor to Home Assistant. Set `led_count` to match your strip (1–3 LEDs). [Wiring and first-time flashing guide](https://github.com/dDaYb/Vozduhan#flash-the-firmware-for-the-first-time) · [Windows PowerShell flashing guide](https://github.com/dDaYb/Vozduhan#flash-from-windows-powershell)
