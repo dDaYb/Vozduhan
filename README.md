@@ -10,14 +10,14 @@ Vozduhan is a USB-powered desktop monitor for CO₂, airborne particles, tempera
 
 ## Print and assemble
 
-Print the base, middle section, **one** display lid and removable front panel (`Deckel`). The 0.96-inch lid also needs the separate clear indicator insert. Choose the lid before buying the screen. The monitor in the photo uses the **0.96-inch 128×64 OLED lid** with an indicator above the screen. The current lid fits **1–3 SK9822 LEDs** behind a clear insert. The other lid fits a narrow 0.91-inch 128×32 OLED and needs a different display layout in the firmware.
+Print the base, middle section, **one** display lid and removable front panel (`Deckel`). The 0.96-inch lid also needs the separate clear indicator insert. Choose the lid before buying the screen. The monitor in the photo uses the **0.96-inch 128×64 OLED lid** with an indicator above the screen. The current lid fits **one or two SK9822 LEDs** behind a clear insert. The other lid fits a narrow 0.91-inch 128×32 OLED and needs a different display layout in the firmware.
 
 | Piece | Print orientation | What goes there |
 | --- | --- | --- |
 | `vozduhan_(Bottom)` | Base down | NodeMCU board and BME280 |
 | `vozduhan_(Middle)` | Lower rim down | SPS30 and Senseair S8 |
 | `vozduhan_(Top)_096oled_sk9822` or `vozduhan_(Top)` | Sloping display face down | Matching OLED and, on the 0.96-inch lid, the optional LED strip |
-| `vozduhan_sk9822_clear_insert` | Broad outer face down | Clear indicator window for the 0.96-inch lid |
+| `vozduhan_sk9822_clear_insert` | Flat on the bed | Clear indicator window for the 0.96-inch lid |
 | `Deckel` | Flat perforated face down | Slides in over the wiring |
 
 Use PLA or PETG, 0.2 mm layers, 2–3 walls and 15–20% infill. The parts are designed to print without supports in the orientations above. [3MF files](export/) · [STL files](export/stl/) · [Fusion and STEP files](cad/)
@@ -58,11 +58,15 @@ Board references and model credits · [LOLIN D1 mini v3.1.0](https://www.wemos.c
 
 ### Clear SK9822 indicator insert
 
-![Separate clear insert above the indicator window and seated on the lid](images/sk9822-clear-insert.jpg)
+![Inside and outside views of the clear insert and its four retaining grooves](images/sk9822-clear-insert.jpg)
 
-Print one insert for the 0.96-inch SK9822 lid in **colourless transparent or natural translucent filament**. Lay the broad outer face on the bed with the narrow lip facing up. Use 0.2 mm layers, 100% infill and no supports. The case itself can be any colour. [Insert STL](export/stl/vozduhan_sk9822_clear_insert.stl) · [Insert 3MF](export/vozduhan_sk9822_clear_insert.3mf)
+Print the lid and insert from the same revision. Print the 0.8 mm insert flat in **colourless transparent PETG**, using 0.2 mm layers, 100% infill and no supports. Keep the four tabs and spring tongue free of brim residue. [Insert STL](export/stl/vozduhan_sk9822_clear_insert.stl) · [Insert 3MF](export/vozduhan_sk9822_clear_insert.3mf)
 
-Fit the insert from the outside. Its flange rests on the lid, with 0.2 mm clearance per side around the locating lip. After a dry fit, secure the two short ends of the flange with a small amount of clear adhesive compatible with your filament. Centre the strip behind the window with the emitters facing the insert. For a single LED, centre the emitter along the window. The prototype photos show the earlier one-piece lid. Fit and colour visibility of this revision still need a test print.
+1. Before fitting the LED strip, turn the lid inside-up. Align the four tabs with the wide entry slots. Gently press the small tooth on the spring tongue toward the opposite long edge of the insert and lower the tabs into the slots.
+2. Slide the insert **4.5 mm toward the tongue** until the tabs reach their stops. Release the tongue into its notch. The grooves hold the insert against the lid and the tooth prevents it from sliding back. To remove it, retract the tooth, slide back and lift out.
+3. Centre two SK9822 emitters behind the **23 × 5.2 mm** window. For 5 mm packages, use a strip with centres spaced at most 18 mm apart (for example 60 LEDs/m). Set `led_count` to `2`, or centre one emitter and set it to `1`.
+
+The insertion path and retention were checked in CAD. Spring feel, print tolerances and colour visibility still need a test print.
 
 ## Electronics and wiring
 
@@ -90,7 +94,7 @@ ESPHome turns a configuration file into the program that runs on the NodeMCU. Th
    ota_password: "Choose a firmware update password"
    ```
 
-4. Refresh Device Builder and open **Edit** on the Vozduhan card. At the top of the file, set `led_count` to `"1"`, `"2"` or `"3"` to match the strip. The default is one LED. The optional `temperature_offset` adjusts the BME280 reading in °C and defaults to `"-2.0"`. Save any changes.
+4. Refresh Device Builder and open **Edit** on the Vozduhan card. At the top of the file, set `led_count` to `"2"` for this lid with two LEDs, or `"1"` for a single LED. The default is one LED. The optional `temperature_offset` adjusts the BME280 reading in °C and defaults to `"-2.0"`. Save any changes.
 5. Plug the NodeMCU into the **computer running Home Assistant OS** using the USB data cable. On the Vozduhan card choose **Install**, select the USB option for the computer running Device Builder, and choose the board’s serial port. Wait for the upload to finish. If you cannot identify the port, unplug the board, check which entry disappears, then reconnect it.
 6. After the board restarts, look for readings on the OLED. In Home Assistant, open **Settings → Devices & services** and configure the discovered ESPHome device. If discovery misses it, choose **Add integration → ESPHome** and enter `vozduhan.local` or the station’s IP address. For later updates, choose **Install → Wirelessly** while the station is online.
 

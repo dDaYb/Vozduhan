@@ -8,7 +8,7 @@ A modular case for a CO₂ and fine-particle monitor with an OLED, a removable w
 
 ## Description
 
-Vozduhan shows air quality on a small desk display and sends readings to Home Assistant over Wi-Fi. The photo shows the printed and assembled monitor with the 0.96-inch OLED. The current lid has a separate clear window above the screen for **1–3 SK9822 LEDs**.
+Vozduhan shows air quality on a small desk display and sends readings to Home Assistant over Wi-Fi. The photo shows the printed and assembled monitor with the 0.96-inch OLED. The current lid has a separate clear window above the screen for **one or two SK9822 LEDs**.
 
 ![Printed monitor with the screen and status light on](images/printed_assembly.jpg)
 
@@ -57,15 +57,19 @@ Board references and model credits · [LOLIN D1 mini v3.1.0](https://www.wemos.c
 
 ### Clear SK9822 indicator insert
 
-![Separate clear insert above the indicator window and seated on the lid](images/sk9822-clear-insert.jpg)
+![Inside and outside views of the clear insert and its four retaining grooves](images/sk9822-clear-insert.jpg)
 
-Print one insert for the 0.96-inch SK9822 lid in **colourless transparent or natural translucent filament**. Lay the broad outer face on the bed with the narrow lip facing up. Use 0.2 mm layers, 100% infill and no supports. The case itself can be any colour. [Insert STL](export/stl/vozduhan_sk9822_clear_insert.stl) · [Insert 3MF](export/vozduhan_sk9822_clear_insert.3mf)
+Print the lid and insert from the same revision. Print the 0.8 mm insert flat in **colourless transparent PETG**, using 0.2 mm layers, 100% infill and no supports. Keep the four tabs and spring tongue free of brim residue. [Insert STL](export/stl/vozduhan_sk9822_clear_insert.stl) · [Insert 3MF](export/vozduhan_sk9822_clear_insert.3mf)
 
-Fit the insert from the outside. Its flange rests on the lid, with 0.2 mm clearance per side around the locating lip. After a dry fit, secure the two short ends of the flange with a small amount of clear adhesive compatible with your filament. Centre the strip behind the window with the emitters facing the insert. For a single LED, centre the emitter along the window. The prototype photos show the earlier one-piece lid. Fit and colour visibility of this revision still need a test print.
+1. Before fitting the LED strip, turn the lid inside-up. Align the four tabs with the wide entry slots. Gently press the small tooth on the spring tongue toward the opposite long edge of the insert and lower the tabs into the slots.
+2. Slide the insert **4.5 mm toward the tongue** until the tabs reach their stops. Release the tongue into its notch. The grooves hold the insert against the lid and the tooth prevents it from sliding back. To remove it, retract the tooth, slide back and lift out.
+3. Centre two SK9822 emitters behind the **23 × 5.2 mm** window. For 5 mm packages, use a strip with centres spaced at most 18 mm apart (for example 60 LEDs/m). Set `led_count` to `2`, or centre one emitter and set it to `1`.
+
+The insertion path and retention were checked in CAD. Spring feel, print tolerances and colour visibility still need a test print.
 
 ### First-time firmware setup
 
-ESPHome builds the program for the NodeMCU from the included configuration. The project guide walks through installing ESPHome Device Builder, copying the configuration and font, entering Wi-Fi details, flashing over USB and adding the monitor to Home Assistant. Set `led_count` to match your strip (1–3 LEDs). [Wiring and first-time flashing guide](https://github.com/dDaYb/Vozduhan#flash-the-firmware-for-the-first-time) · [Windows PowerShell flashing guide](https://github.com/dDaYb/Vozduhan#flash-from-windows-powershell)
+ESPHome builds the program for the NodeMCU from the included configuration. The project guide walks through installing ESPHome Device Builder, copying the configuration and font, entering Wi-Fi details, flashing over USB and adding the monitor to Home Assistant. Set `led_count` to 2 for the two-LED window, or 1 for a single centred LED. [Wiring and first-time flashing guide](https://github.com/dDaYb/Vozduhan#flash-the-firmware-for-the-first-time) · [Windows PowerShell flashing guide](https://github.com/dDaYb/Vozduhan#flash-from-windows-powershell)
 
 ### Home Assistant card
 
