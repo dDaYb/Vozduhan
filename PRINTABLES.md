@@ -8,7 +8,7 @@ A modular case for a CO₂ and fine-particle monitor with an OLED, a removable w
 
 ## Description
 
-Vozduhan shows air quality on a small desk display and sends readings to Home Assistant over Wi-Fi. The photo shows the printed and assembled monitor with the 0.96-inch OLED. Above the screen, **1–3 SK9822 LEDs** shine through a thin section of the lid. Light-coloured or translucent filament lets the indicator show through.
+Vozduhan shows air quality on a small desk display and sends readings to Home Assistant over Wi-Fi. The photo shows the printed and assembled monitor with the 0.96-inch OLED. The current lid has a separate clear window above the screen for **1–3 SK9822 LEDs**.
 
 ![Printed monitor with the screen and status light on](images/printed_assembly.jpg)
 
@@ -18,7 +18,7 @@ Vozduhan shows air quality on a small desk display and sends readings to Home As
 
 ### What to print
 
-For one monitor, print the base, middle section, one lid and the slide-in front panel (`Deckel`). Choose `vozduhan_(Top)_096oled_sk9822` for the pictured build and the supplied firmware. Choose `vozduhan_(Top)` for a 0.91-inch OLED if you plan to adapt the firmware for its smaller screen.
+For one monitor, print the base, middle section, one lid and the slide-in front panel (`Deckel`). Choose `vozduhan_(Top)_096oled_sk9822` with the separate `vozduhan_sk9822_clear_insert` for the supplied firmware. Choose `vozduhan_(Top)` for a 0.91-inch OLED if you plan to adapt the firmware for its smaller screen.
 
 Use PLA or PETG, 0.2 mm layers, 2–3 walls and 15–20% infill. Place the base and middle section upright, the lid display-face down and the front panel flat on its perforated face. The parts are designed for support-free printing in these orientations.
 
@@ -54,6 +54,14 @@ The two support rails in the printable base have four Ø2.5 mm holes on a **26 �
 The Blender scene includes the controller layouts, a six-pin GY-BME280, Senseair S8 LP, SPS30, 0.91- and 0.96-inch OLEDs, a 30 × 70 mm perfboard, a 5 mm LED and an SK9822 strip. It combines project CAD, Espressif RF-module geometry and reconstructed board details. Component finishes, connector shells and LED packages are visual approximations. The supplied firmware targets NodeMCU v3. [Download the Blender scene](cad/Vozduhan_electronics.blend)
 
 Board references and model credits · [LOLIN D1 mini v3.1.0](https://www.wemos.cc/en/latest/d1/d1_mini_3.1.0.html) · [DevKitC V4 drawing](https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf) · [S3 v1.0 drawing](https://dl.espressif.com/dl/DXF_ESP32-S3-DevKitC-1_V1_20210312CB.pdf) · [S3 USB placement DXF](https://dl.espressif.com/dl/DXF_ESP32-S3-DevKitC-1_V1_20210312CB.dxf) · [Espressif KiCad library](https://github.com/espressif/kicad-libraries) · [Espressif model licence, CC BY-SA 4.0 with exception](https://github.com/espressif/kicad-libraries/blob/main/LICENSE.md).
+
+### Clear SK9822 indicator insert
+
+![Separate clear insert above the indicator window and seated on the lid](images/sk9822-clear-insert.jpg)
+
+Print one insert for the 0.96-inch SK9822 lid in **colourless transparent or natural translucent filament**. Lay the broad outer face on the bed with the narrow lip facing up. Use 0.2 mm layers, 100% infill and no supports. The case itself can be any colour. [Insert STL](export/stl/vozduhan_sk9822_clear_insert.stl) · [Insert 3MF](export/vozduhan_sk9822_clear_insert.3mf)
+
+Fit the insert from the outside. Its flange rests on the lid, with 0.2 mm clearance per side around the locating lip. After a dry fit, secure the two short ends of the flange with a small amount of clear adhesive compatible with your filament. Centre the strip behind the window with the emitters facing the insert. For a single LED, centre the emitter along the window. The prototype photos show the earlier one-piece lid. Fit and colour visibility of this revision still need a test print.
 
 ### First-time firmware setup
 

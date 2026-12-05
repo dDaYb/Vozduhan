@@ -10,13 +10,14 @@ Vozduhan is a USB-powered desktop monitor for CO₂, airborne particles, tempera
 
 ## Print and assemble
 
-Print four pieces: the base, the middle section, **one** display lid and the removable front panel (`Deckel`). Choose the lid before buying the screen. The monitor in the photo uses the **0.96-inch 128×64 OLED lid** with a strip of **1–3 SK9822 LEDs** behind the printed diffuser. The other lid fits a narrow 0.91-inch 128×32 OLED and needs a different display layout in the firmware.
+Print the base, middle section, **one** display lid and removable front panel (`Deckel`). The 0.96-inch lid also needs the separate clear indicator insert. Choose the lid before buying the screen. The monitor in the photo uses the **0.96-inch 128×64 OLED lid** with an indicator above the screen. The current lid fits **1–3 SK9822 LEDs** behind a clear insert. The other lid fits a narrow 0.91-inch 128×32 OLED and needs a different display layout in the firmware.
 
 | Piece | Print orientation | What goes there |
 | --- | --- | --- |
 | `vozduhan_(Bottom)` | Base down | NodeMCU board and BME280 |
 | `vozduhan_(Middle)` | Lower rim down | SPS30 and Senseair S8 |
 | `vozduhan_(Top)_096oled_sk9822` or `vozduhan_(Top)` | Sloping display face down | Matching OLED and, on the 0.96-inch lid, the optional LED strip |
+| `vozduhan_sk9822_clear_insert` | Broad outer face down | Clear indicator window for the 0.96-inch lid |
 | `Deckel` | Flat perforated face down | Slides in over the wiring |
 
 Use PLA or PETG, 0.2 mm layers, 2–3 walls and 15–20% infill. The parts are designed to print without supports in the orientations above. [3MF files](export/) · [STL files](export/stl/) · [Fusion and STEP files](cad/)
@@ -24,7 +25,7 @@ Use PLA or PETG, 0.2 mm layers, 2–3 walls and 15–20% infill. The parts are d
 1. Fit the NodeMCU in the base with its USB port facing the cable opening. Slide the BME280 into its side pocket.
 2. Fit the middle section onto the corner pins. Align the SPS30 air ports with the side vents and place the S8 beside the perforated wall.
 3. Wire the modules using the table below. Slide the 30 × 70 mm perfboard into the front guides.
-4. Fit the OLED in the matching lid. The 0.96-inch version uses four M2 × 3 mm screws. Place the optional strip behind the diffuser, fit the lid and slide the front panel into place.
+4. Fit the OLED in the matching lid. The 0.96-inch version uses four M2 × 3 mm screws. Fit the clear insert and place the optional strip behind it, fit the lid and slide the front panel into place.
 
 ![Front panel removed to show the installed perfboard](images/printed_assembly_perfboard.jpg)
 
@@ -54,6 +55,14 @@ The two support rails in the printable base have four Ø2.5 mm holes on a **26 �
 The Blender scene includes the controller layouts, a six-pin GY-BME280, Senseair S8 LP, SPS30, 0.91- and 0.96-inch OLEDs, a 30 × 70 mm perfboard, a 5 mm LED and an SK9822 strip. It combines project CAD, Espressif RF-module geometry and reconstructed board details. Component finishes, connector shells and LED packages are visual approximations. The supplied firmware targets NodeMCU v3. [Download the Blender scene](cad/Vozduhan_electronics.blend)
 
 Board references and model credits · [LOLIN D1 mini v3.1.0](https://www.wemos.cc/en/latest/d1/d1_mini_3.1.0.html) · [DevKitC V4 drawing](https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf) · [S3 v1.0 drawing](https://dl.espressif.com/dl/DXF_ESP32-S3-DevKitC-1_V1_20210312CB.pdf) · [S3 USB placement DXF](https://dl.espressif.com/dl/DXF_ESP32-S3-DevKitC-1_V1_20210312CB.dxf) · [Espressif KiCad library](https://github.com/espressif/kicad-libraries) · [Espressif model licence, CC BY-SA 4.0 with exception](https://github.com/espressif/kicad-libraries/blob/main/LICENSE.md).
+
+### Clear SK9822 indicator insert
+
+![Separate clear insert above the indicator window and seated on the lid](images/sk9822-clear-insert.jpg)
+
+Print one insert for the 0.96-inch SK9822 lid in **colourless transparent or natural translucent filament**. Lay the broad outer face on the bed with the narrow lip facing up. Use 0.2 mm layers, 100% infill and no supports. The case itself can be any colour. [Insert STL](export/stl/vozduhan_sk9822_clear_insert.stl) · [Insert 3MF](export/vozduhan_sk9822_clear_insert.3mf)
+
+Fit the insert from the outside. Its flange rests on the lid, with 0.2 mm clearance per side around the locating lip. After a dry fit, secure the two short ends of the flange with a small amount of clear adhesive compatible with your filament. Centre the strip behind the window with the emitters facing the insert. For a single LED, centre the emitter along the window. The prototype photos show the earlier one-piece lid. Fit and colour visibility of this revision still need a test print.
 
 ## Electronics and wiring
 
